@@ -1,0 +1,182 @@
+// Lara store schema.
+// Local development uses SQLite. To launch on Postgres, change `provider` to
+// "postgresql", point DATABASE_URL at the server, and rerun the migration.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  phone        String?
+  city         String?
+  address      String?
+  postalCode   String?
+  passwordHash  String
+  role          String    @default("USER") // USER | ADMIN
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+  orders       Order[]
+  reviews      Review[]
+}
+
+/// Short-lived numeric codes sent by email: account verification and password reset.
+model EmailCode {
+  id         String    @id @default(cuid())
+  email      String
+  purpose    String // verify_email | reset_password
+  codeHash   String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([email, purpose])
+  @@index([expiresAt])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  userAgent String?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  number         String      @unique
+  userId         String?
+  user           User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName   String
+  phone          String
+  email          String?
+  city           String
+  address        String
+  postalCode     String?
+  note           String?
+  paymentMethod  String // gateway | snappay | cod
+  gateway        String? // zarinpal | zibal, set when the bank page was opened
+  gatewayRef     String? // authority / trackId returned by the gateway
+  paidAt         DateTime?
+  shippingMethod String // pishtaz | tipax | courier
+  status         String      @default("PENDING") // PENDING | PAID | PACKING | SHIPPED | DELIVERED | CANCELLED
+  subtotal       Int
+  shipping       Int
+  discount       Int         @default(0)
+  couponCode     String?
+  total          Int
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  items          OrderItem[]
+
+  @@index([createdAt])
+  @@index([userId])
+  @@index([status])
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  orderId   String
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  slug      String
+  name      String
+  variant   String?
+  unitPrice Int
+  qty       Int
+
+  @@index([orderId])
+  @@index([slug])
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  productSlug String
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating      Int
+  title       String
+  body        String
+  status      String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  verified    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@unique([productSlug, userId])
+  @@index([productSlug, status])
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  category    String
+  price       Int
+  compareAt   Int?
+  // Occasion discount applied to the whole product, in percent (0 = none).
+  discountPercent Int       @default(0)
+  discountTitle   String?
+  discountEndsAt  DateTime?
+  stock       Int      @default(0)
+  rating      Float    @default(5)
+  reviewCount Int      @default(0)
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  // JSON columns: the detail copy is per-locale and edited as a whole.
+  images      String   @default("[]")
+  tags        String   @default("[]")
+  pairsWith   String   @default("[]")
+  variants    String   @default("[]")
+  fa          String   @default("{}")
+  en          String   @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+/// Discount codes. PERCENT takes 1–100 of the subtotal; FIXED takes a toman amount.
+model Coupon {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  kind        String    @default("PERCENT") // PERCENT | FIXED
+  value       Int
+  minSubtotal Int       @default(0)
+  maxUses     Int?
+  usedCount   Int       @default(0)
+  active      Boolean   @default(true)
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model Feedback {
+  id          String   @id @default(cuid())
+  name        String
+  contact     String
+  topic       String
+  orderNumber String?
+  message     String
+  status      String   @default("NEW") // NEW | HANDLED
+  createdAt   DateTime @default(now())
+
+  @@index([status])
+}

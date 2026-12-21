@@ -1,0 +1,897 @@
+--- docs/unslop-backups/baseline/app/[locale]/page.tsx	2026-12-19 01:03:23.326238100 +0330
++++ app/[locale]/page.tsx	2026-12-19 01:20:19.336233300 +0330
+@@ -3,8 +3,7 @@
+ import Link from "next/link";
+ import { notFound } from "next/navigation";
+ import type { ReactNode } from "react";
+-import { ArrowRight, ArrowUpRight, Card, Check, ReturnArrow, Shield, Sparkle, Truck } from "@/components/icons";
+-import { AimTrack, KeycapWave, LatencyRing, PostureDiagram, ScrollCue, SensorSweep, Waveform } from "@/components/motion";
++import { ArrowRight, ArrowUpRight, Card, Check, ReturnArrow, Shield, Truck } from "@/components/icons";
+ import { ProductCard, Rating } from "@/components/product-card";
+ import { ShowcaseRotator } from "@/components/showcase-rotator";
+ import { categoriesOf, formatPrice } from "@/lib/catalog";
+@@ -42,8 +41,6 @@
+     products.find((product) => product.category === "bundles") ??
+     products[0];
+ 
+-  // The showcase walks through the ready-made sets first, then the editorial
+-  // selection, without repeating a product.
+   const showcasePool = [bundle, ...products.filter((product) => product.category === "bundles"), ...selection]
+     .flatMap((product) => (product ? [product] : []))
+     .filter((product, index, all) => all.findIndex((item) => item.slug === product.slug) === index);
+@@ -59,74 +56,63 @@
+     href: href(locale, `/product/${product.slug}`),
+   }));
+ 
+-  // The promise strip repeats its lines so the loop never shows a gap.
+   const promiseItems = t.promiseLines
+     .map((label, index) => ({ label, Icon: [Truck, ReturnArrow, Shield, Card][index] ?? Check }))
+     .filter(({ label }) => label && label.trim());
+ 
+-  // Each section is a block, so the dashboard can reorder or hide it without
+-  // touching the markup. The manager writes the order to the database.
++  const marqueeItems = t.marquee.filter((item) => item && item.trim());
++
+   const blocks: Record<SectionId, ReactNode> = {
+     hero: (
+-      <section className="relative overflow-hidden border-b border-line-soft">
+-        <div className="aurora">
+-          <span className="start-[-6%] top-[-12%] h-[52vw] w-[52vw] bg-rgb-2" />
+-          <span className="end-[-10%] top-[18%] h-[40vw] w-[40vw] bg-rgb-1" />
+-          <span className="start-[26%] bottom-[-22%] h-[36vw] w-[36vw] bg-rgb-3" />
+-        </div>
+-
+-        <div className="shell relative grid items-center gap-12 py-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:py-20">
++      <section className="border-b border-line-soft">
++        <div className="shell grid items-center gap-10 py-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:py-16">
+           <div className="fade-up">
+-            <p className="eyebrow inline-flex items-center gap-2">
+-              <Sparkle className="h-3.5 w-3.5 text-signal" />
+-              {t.eyebrow}
+-            </p>
+-            <h1 className="display-tight mt-6 font-display text-[clamp(2.8rem,7.2vw,5.2rem)] leading-[1.02] font-medium">
++            <p className="eyebrow">{t.eyebrow}</p>
++            <h1 className="display-tight mt-5 font-display text-[clamp(2.4rem,5.2vw,4.2rem)] leading-[1.05] font-medium">
+               {t.titleA}
+               <br />
+-              <span className="rgb-text">{t.titleB}</span>
++              <span className="text-signal">{t.titleB}</span>
+             </h1>
+-            <p className="mt-7 max-w-[440px] text-[15px] leading-[1.85] text-mist">{t.lead}</p>
+-            <div className="mt-9 flex flex-wrap items-center gap-4">
++            <p className="mt-6 max-w-[460px] text-[16px] leading-[1.9] text-mist">{t.lead}</p>
++            <div className="mt-8 flex flex-wrap items-center gap-3">
+               <Link href={href(locale, "/collections/all")} className="btn btn-primary group">
+                 {t.shop}
+                 <ArrowRight className="h-4 w-4 rtl-flip" />
+               </Link>
+               <Link
+                 href={href(locale, "/guide")}
+-                className="group inline-flex items-center gap-2 text-[13px] text-mist transition-colors hover:text-chalk"
++                className="group inline-flex min-h-11 items-center gap-2 px-2 text-[14px] text-mist transition-colors duration-150 hover:text-chalk"
+               >
+                 {t.guide}
+-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 rtl-flip" />
++                <ArrowUpRight className="h-4 w-4 rtl-flip" />
+               </Link>
+             </div>
+ 
+-            <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10.5px] text-mist">
++            <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-mist">
+               {[t.promiseLines[0], t.promiseLines[3], t.promiseLines[1]]
+                 .filter((line) => line && line.trim())
+                 .map((line) => (
+                   <li key={line} className="flex items-center gap-1.5">
+-                    <Check className="h-3 w-3 shrink-0 text-signal" />
++                    <Check className="h-3.5 w-3.5 shrink-0 text-dim" />
+                     {line}
+                   </li>
+                 ))}
+             </ul>
+ 
+-            <dl className="mt-14 grid max-w-[440px] grid-cols-3 gap-6 border-t border-line-soft pt-7">
++            <dl className="mt-10 grid max-w-[460px] grid-cols-3 gap-6 border-t border-line-soft pt-6">
+               {t.stats.map((stat, index) => (
+                 <div key={index}>
+-                  <dd className="font-display text-[20px] text-chalk">{stat.value}</dd>
+-                  <dt className="mt-1 text-[10px] text-dim">{stat.label}</dt>
++                  <dd className="font-display text-[22px] text-chalk tabular-nums">
++                    <bdi dir="ltr">{stat.value}</bdi>
++                  </dd>
++                  <dt className="mt-1 text-[13px] text-dim">{stat.label}</dt>
+                 </div>
+               ))}
+             </dl>
+           </div>
+ 
+           <div className="fade-in relative">
+-            <div
+-              data-tilt
+-              className="rgb-frame glow-ring hero-media relative aspect-[4/4.6] w-full overflow-hidden bg-surface scan"
+-            >
++            <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[14px] border border-line-soft bg-surface-2">
+               <Image
+                 src="/images/hero-desk.jpg"
+                 alt={
+@@ -139,111 +125,86 @@
+                 sizes="(min-width: 1024px) 46vw, 100vw"
+                 className="object-cover"
+               />
+-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+-              <span className="absolute top-4 start-4 border border-white/15 bg-black/55 px-2.5 py-1 text-[9px] tracking-[0.1em] text-white/90 backdrop-blur">
++              <span className="absolute top-3 start-3 rounded-[6px] bg-black/65 px-2.5 py-1 text-[13px] leading-none text-white/90">
+                 {t.heroTag}
+               </span>
+-              <div className="absolute end-4 bottom-4 start-4 flex items-end justify-between gap-4 border border-white/15 bg-black/55 p-4 backdrop-blur-md">
++              <div className="absolute end-3 bottom-3 start-3 flex items-center justify-between gap-4 rounded-[10px] border border-white/15 bg-black/60 px-3 py-2.5 text-white backdrop-blur-sm">
+                 <div>
+-                  <p className="text-[10px] text-white/75">{t.inFrame}</p>
+-                  <p className="mt-1 text-[12px] text-white/90">{t.inFrameValue}</p>
++                  <p className="text-[13px] text-white/75">{t.inFrame}</p>
++                  <p className="mt-0.5 text-[13px] text-white/95">{t.inFrameValue}</p>
+                 </div>
+                 <Rating value={4.9} count={51} tone="light" className="hidden sm:inline-flex" />
+               </div>
+             </div>
+-
+-            <div className="pointer-events-none absolute -top-8 -end-6 h-24 w-24 text-mist/70 sm:h-28 sm:w-28">
+-              <SensorSweep className="h-full w-full" />
+-            </div>
+-            <div className="pointer-events-none absolute -bottom-6 -start-4 hidden w-[120px] text-mist/60 sm:block">
+-              <KeycapWave className="w-full" />
+-            </div>
+           </div>
+         </div>
+-
+-        <div className="absolute inset-x-0 bottom-4 hidden justify-center md:flex">
+-          <ScrollCue className="h-8 w-5 text-dim" />
+-        </div>
+       </section>
+     ),
+ 
+     promises: (
+-      <section aria-label={t.promiseHeading} className="overflow-hidden border-b border-line-soft bg-ink-soft py-3">
+-        <ul className="sr-only">
+-          {promiseItems.map(({ label }) => (
+-            <li key={label}>{label}</li>
++      <section aria-label={t.promiseHeading} className="border-b border-line-soft bg-ink-soft">
++        <ul className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-3">
++          {promiseItems.map(({ label, Icon }) => (
++            <li key={label} className="flex items-center gap-2 text-[13px] text-mist">
++              <Icon className="h-4 w-4 shrink-0 text-dim" />
++              {label}
++            </li>
+           ))}
+         </ul>
+-        <div aria-hidden="true" className="marquee marquee-slow">
+-          {[0, 1].map((group) => (
+-            <div key={group} className="flex shrink-0 items-center gap-10 pe-10">
+-              {[...promiseItems, ...promiseItems, ...promiseItems].map(({ label, Icon }, index) => (
+-                <span key={`${label}-${index}`} className="flex shrink-0 items-center gap-2.5 text-[11px] text-mist">
+-                  <Icon className="h-4 w-4 shrink-0 text-signal" />
+-                  {label}
+-                </span>
+-              ))}
+-            </div>
+-          ))}
+-        </div>
+       </section>
+     ),
+ 
+-    marquee: (
+-      <div aria-hidden="true" className="overflow-hidden border-b border-line-soft bg-ink-soft py-3">
+-        <div className="marquee gap-8">
+-          {[...t.marquee.filter((item) => item && item.trim()), ...t.marquee.filter((item) => item && item.trim())].map(
+-            (item, index) => (
+-              <span
+-                key={`${item}-${index}`}
+-                className="flex shrink-0 items-center gap-8 text-[10px] tracking-[0.16em] text-dim uppercase"
+-              >
+-                <span className="h-1 w-1 rounded-full bg-rgb-2" />
+-                {item}
+-              </span>
+-            ),
+-          )}
+-        </div>
++    marquee: marqueeItems.length > 0 ? (
++      <div className="border-b border-line-soft bg-ink-soft">
++        <p className="shell flex flex-wrap items-center gap-x-4 gap-y-1 py-3 text-[13px] text-dim">
++          {marqueeItems.map((item, index) => (
++            <span key={`${item}-${index}`} className="flex items-center gap-4">
++              {index > 0 && (
++                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-line" />
++              )}
++              {item}
++            </span>
++          ))}
++        </p>
+       </div>
+-    ),
++    ) : null,
+ 
+     categories: (
+-      <section className="shell py-20 md:py-28">
++      <section className="shell py-16 md:py-24">
+         <div className="flex flex-wrap items-end justify-between gap-6">
+           <div>
+             <p className="eyebrow">{t.categoriesEyebrow}</p>
+-            <h2 className="mt-4 max-w-[560px] font-display text-[clamp(1.8rem,3.6vw,2.6rem)] leading-[1.15]">
++            <h2 className="mt-3 max-w-[560px] font-display text-[clamp(1.7rem,3.2vw,2.4rem)]">
+               {t.categoriesTitle}
+             </h2>
+           </div>
+-          <Link href={href(locale, "/collections/all")} className="link-quiet text-[12px]">
++          <Link href={href(locale, "/collections/all")} className="link-quiet text-[14px]">
+             {t.categoriesLink}
+           </Link>
+         </div>
+ 
+-        <div className="reveal mt-10 grid gap-px border border-line-soft bg-line-soft sm:grid-cols-2 lg:grid-cols-4">
++        <div className="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+           {categories.map((category) => (
+             <Link
+               key={category.slug}
+               href={href(locale, `/collections/${category.slug}`)}
+-              className="spotlight group relative flex flex-col bg-ink p-5 transition-colors duration-300 hover:bg-surface/60"
++              className="group flex flex-col"
+             >
+-              <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px scale-x-0 bg-gradient-to-r from-rgb-2 via-rgb-3 to-rgb-1 transition-transform duration-500 group-hover:scale-x-100" />
+-              <div className="shine relative aspect-[16/11] overflow-hidden bg-surface">
++              <div className="relative aspect-[16/11] overflow-hidden rounded-[12px] border border-line-soft bg-surface-2">
+                 <Image
+                   src={category.image}
+                   alt={category.name}
+                   fill
+                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+-                  className="object-cover opacity-90 transition-all duration-[900ms] group-hover:scale-[1.08] group-hover:opacity-100 group-active:scale-[1.08]"
++                  className="object-cover"
+                 />
+               </div>
+-              <div className="mt-5 flex items-baseline justify-between">
+-                <h3 className="font-display text-[15px] text-chalk">{category.name}</h3>
+-                <span className="font-display text-[10px] text-dim">{category.number}</span>
++              <div className="mt-4 flex items-baseline justify-between gap-3">
++                <h3 className="font-display text-[16px] text-chalk">{category.name}</h3>
++                <span className="text-[13px] text-dim tabular-nums">{category.number}</span>
+               </div>
+-              <p className="mt-2 text-[12px] leading-relaxed text-mist">{category.description}</p>
+-              <span className="mt-5 inline-flex items-center gap-2 text-[11px] text-dim transition-colors group-hover:text-chalk">
++              <p className="mt-1.5 text-[13px] leading-[1.8] text-mist">{category.description}</p>
++              <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-dim transition-colors duration-150 group-hover:text-chalk">
+                 {t.explore}
+                 <ArrowRight className="h-3.5 w-3.5 rtl-flip" />
+               </span>
+@@ -254,14 +215,10 @@
+     ),
+ 
+     vibe: (
+-      <section className="relative overflow-hidden border-y border-line-soft bg-ink-soft">
+-        <div className="aurora">
+-          <span className="end-[-8%] top-[-10%] h-[34vw] w-[34vw] bg-rgb-4" />
+-          <span className="start-[-10%] bottom-[-16%] h-[30vw] w-[30vw] bg-rgb-2" />
+-        </div>
+-        <div className="shell relative grid items-center gap-10 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-24">
++      <section className="border-y border-line-soft bg-ink-soft">
++        <div className="shell grid items-center gap-10 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:py-20">
+           <div className="relative">
+-            <div data-tilt className="zoomable shine relative aspect-[16/10] overflow-hidden border border-line">
++            <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-line-soft bg-surface-2">
+               <Image
+                 src="/images/rgb-setup.jpg"
+                 alt={
+@@ -273,29 +230,27 @@
+                 sizes="(min-width: 1024px) 56vw, 100vw"
+                 className="object-cover"
+               />
+-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+-            </div>
+-            <div className="absolute -bottom-6 end-4 w-[168px] border border-line bg-ink p-3">
+-              <KeycapWave className="w-full" />
+-              <p className="mt-2 text-center text-[9px] text-dim">{t.keycapNote}</p>
+             </div>
++            <p className="absolute end-3 bottom-3 max-w-[240px] rounded-[8px] border border-white/15 bg-black/65 px-3 py-1.5 text-[13px] leading-[1.6] text-white/90 backdrop-blur-sm">
++              {t.keycapNote}
++            </p>
+           </div>
+ 
+           <div>
+             <p className="eyebrow">{t.vibeEyebrow}</p>
+-            <h2 className="mt-4 font-display text-[clamp(1.8rem,3.6vw,2.5rem)] leading-[1.15]">{t.vibeTitle}</h2>
+-            <p className="mt-5 max-w-[460px] text-[13.5px] leading-[1.95] text-mist">{t.vibeLead}</p>
+-            <ul className="mt-6 space-y-3">
++            <h2 className="mt-3 font-display text-[clamp(1.7rem,3.2vw,2.3rem)]">{t.vibeTitle}</h2>
++            <p className="mt-5 max-w-[460px] text-[15px] leading-[1.95] text-mist">{t.vibeLead}</p>
++            <ul className="mt-5 space-y-2">
+               {t.vibePoints
+                 .filter((point) => point && point.trim())
+                 .map((point) => (
+-                  <li key={point} className="flex items-start gap-2.5 text-[12.5px] text-mist">
+-                    <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-rgb-3" />
++                  <li key={point} className="flex items-start gap-2.5 text-[14px] leading-[1.8] text-mist">
++                    <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-dim" />
+                     {point}
+                   </li>
+                 ))}
+             </ul>
+-            <Link href={href(locale, "/collections/bundles")} className="btn btn-ghost mt-8">
++            <Link href={href(locale, "/collections/bundles")} className="btn btn-ghost mt-7">
+               {t.vibeCta}
+               <ArrowRight className="h-4 w-4 rtl-flip" />
+             </Link>
+@@ -305,31 +260,28 @@
+     ),
+ 
+     selection: (
+-      <section className="shell py-20 md:py-24">
++      <section className="shell py-16 md:py-24">
+         <div className="flex flex-wrap items-end justify-between gap-6">
+           <div>
+             <p className="eyebrow">{t.selectionEyebrow}</p>
+-            <h2 className="mt-4 font-display text-[clamp(1.8rem,3.6vw,2.6rem)] leading-[1.15]">
++            <h2 className="mt-3 font-display text-[clamp(1.7rem,3.2vw,2.4rem)]">
+               {t.selectionTitle}
+             </h2>
+           </div>
+-          <p className="max-w-[300px] text-[13px] leading-relaxed text-mist">{t.selectionLead}</p>
++          <p className="max-w-[320px] text-[14px] leading-[1.8] text-mist">{t.selectionLead}</p>
+         </div>
+ 
+-        <div className="reveal mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
++        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+           {selection.map((product, index) => (
+             <ProductCard key={product.slug} product={product} priority={index === 0} />
+           ))}
+-          <div className="spotlight relative flex flex-col justify-between overflow-hidden border border-line-soft bg-surface p-6">
+-            <div className="pointer-events-none absolute -end-8 -top-8 h-32 w-32 text-mist/40">
+-              <AimTrack className="h-full w-full" />
+-            </div>
+-            <div className="relative">
++          <div className="panel flex flex-col justify-between p-6">
++            <div>
+               <p className="eyebrow">{t.unsure}</p>
+-              <p className="mt-4 font-display text-[21px] leading-[1.3] text-chalk">{t.unsureTitle}</p>
+-              <p className="mt-3 text-[12px] leading-relaxed text-mist">{t.unsureBody}</p>
++              <p className="mt-3 font-display text-[20px] leading-[1.5] text-chalk">{t.unsureTitle}</p>
++              <p className="mt-2.5 text-[14px] leading-[1.85] text-mist">{t.unsureBody}</p>
+             </div>
+-            <Link href={href(locale, "/guide")} className="btn btn-ghost relative mt-8 w-full justify-between">
++            <Link href={href(locale, "/guide")} className="btn btn-ghost mt-6 w-full justify-between">
+               {t.guideCta}
+               <ArrowUpRight className="h-4 w-4 rtl-flip" />
+             </Link>
+@@ -339,8 +291,8 @@
+     ),
+ 
+     philosophy: (
+-      <section className="shell grid items-center gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
+-        <div className="zoomable shine relative aspect-[4/3] overflow-hidden bg-surface">
++      <section className="shell grid items-center gap-10 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
++        <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] border border-line-soft bg-surface-2">
+           <Image
+             src="/images/about.jpg"
+             alt={
+@@ -352,21 +304,19 @@
+             sizes="(min-width: 1024px) 50vw, 100vw"
+             className="object-cover"
+           />
+-          <div className="absolute inset-0 bg-gradient-to-tr from-black/55 via-transparent to-transparent" />
+-          <p className="absolute bottom-4 start-4 border border-white/15 bg-black/55 px-3 py-1.5 text-[10px] text-white/85 backdrop-blur">
++          <p className="absolute bottom-3 start-3 rounded-[8px] border border-white/15 bg-black/65 px-3 py-1.5 text-[13px] text-white/90 backdrop-blur-sm">
+             {t.bench}
+           </p>
+         </div>
+         <div>
+           <p className="eyebrow">{t.philosophyEyebrow}</p>
+-          <h2 className="mt-4 max-w-[500px] font-display text-[clamp(1.8rem,3.6vw,2.6rem)] leading-[1.15]">
++          <h2 className="mt-3 max-w-[500px] font-display text-[clamp(1.7rem,3.2vw,2.4rem)]">
+             {t.philosophyTitle}
+           </h2>
+-          <p className="mt-6 max-w-[470px] text-[14px] leading-[2] text-mist">{t.philosophyBody}</p>
+-          <div className="mt-8 flex items-center gap-4">
+-            <LatencyRing className="h-14 w-14 shrink-0 text-mist" />
+-            <p className="max-w-[280px] text-[11.5px] leading-relaxed text-dim">{t.measureNote}</p>
+-          </div>
++          <p className="mt-5 max-w-[480px] text-[15px] leading-[1.95] text-mist">{t.philosophyBody}</p>
++          <p className="mt-6 max-w-[400px] border-s-2 border-signal ps-4 text-[13px] leading-[1.85] text-dim">
++            {t.measureNote}
++          </p>
+         </div>
+       </section>
+     ),
+@@ -375,48 +325,45 @@
+       <section className="border-y border-line-soft bg-ink-soft">
+         <div className="shell py-16 md:py-20">
+           <p className="eyebrow">{t.trustEyebrow}</p>
+-          <h2 className="mt-4 max-w-[560px] font-display text-[clamp(1.7rem,3.4vw,2.4rem)] leading-[1.15]">
++          <h2 className="mt-3 max-w-[560px] font-display text-[clamp(1.6rem,3vw,2.2rem)]">
+             {t.trustTitle}
+           </h2>
+-          <div className="reveal mt-10 grid gap-px border border-line-soft bg-line-soft md:grid-cols-3">
++          <div className="mt-8 grid gap-px overflow-hidden rounded-[14px] border border-line-soft bg-line-soft md:grid-cols-3">
+             {t.trust
+               .map((item, index) => ({ ...item, index }))
+               .filter((item) => item.title.trim() || item.body.trim())
+-              .map((item) => {
+-                const Glyph = [SensorSweep, Waveform, PostureDiagram][item.index] ?? SensorSweep;
+-                return (
+-                  <div key={item.index} className="spotlight group bg-ink p-6">
+-                    <div className="h-20 w-full text-mist/70 transition-colors duration-500 group-hover:text-mist">
+-                      <Glyph className="h-full w-full" />
+-                    </div>
+-                    <h3 className="mt-4 font-display text-[16px] text-chalk">{item.title}</h3>
+-                    <p className="mt-2 text-[12.5px] leading-[1.9] text-mist">{item.body}</p>
+-                  </div>
+-                );
+-              })}
++              .map((item) => (
++                <div key={item.index} className="bg-ink p-6">
++                  <span className="text-[13px] text-dim tabular-nums">
++                    {locale === "fa" ? ["۰۱", "۰۲", "۰۳"][item.index] ?? "۰۱" : ["01", "02", "03"][item.index] ?? "01"}
++                  </span>
++                  <h3 className="mt-3 font-display text-[17px] text-chalk">{item.title}</h3>
++                  <p className="mt-2 text-[14px] leading-[1.9] text-mist">{item.body}</p>
++                </div>
++              ))}
+           </div>
+         </div>
+       </section>
+     ),
+ 
+     reviews: (
+-      <section className="shell py-20">
++      <section className="shell py-16 md:py-20">
+         <div className="flex flex-wrap items-end justify-between gap-6">
+           <div>
+             <p className="eyebrow">{t.reviewsEyebrow}</p>
+-            <h2 className="mt-4 font-display text-[clamp(1.7rem,3.4vw,2.4rem)] leading-[1.15]">{t.reviewsTitle}</h2>
++            <h2 className="mt-3 font-display text-[clamp(1.6rem,3vw,2.2rem)]">{t.reviewsTitle}</h2>
+           </div>
+           <Rating value={4.8} count={1140} />
+         </div>
+-        <div className="reveal mt-10 grid gap-px border border-line-soft bg-line-soft md:grid-cols-3">
++        <div className="mt-8 grid gap-px overflow-hidden rounded-[14px] border border-line-soft bg-line-soft md:grid-cols-3">
+           {t.testimonials
+             .filter((item) => item.quote.trim() || item.name.trim())
+             .map((item, index) => (
+-              <figure key={index} className="spotlight flex flex-col justify-between bg-ink p-6">
+-                <blockquote className="text-[13.5px] leading-[2] text-mist">«{item.quote}»</blockquote>
+-                <figcaption className="mt-6 border-t border-line-soft pt-4">
+-                  <p className="text-[12px] text-chalk">{item.name}</p>
+-                  <p className="mt-1 text-[10px] text-dim">{item.detail}</p>
++              <figure key={index} className="flex flex-col justify-between bg-ink p-6">
++                <blockquote className="text-[14px] leading-[1.95] text-mist">«{item.quote}»</blockquote>
++                <figcaption className="mt-5 border-t border-line-soft pt-4">
++                  <p className="text-[13px] text-chalk">{item.name}</p>
++                  <p className="mt-0.5 text-[13px] text-dim">{item.detail}</p>
+                 </figcaption>
+               </figure>
+             ))}
+@@ -438,13 +385,13 @@
+       ) : null,
+ 
+     closing: (
+-      <section className="shell py-20">
+-        <div className="flex flex-col items-start justify-between gap-8 border-t border-line-soft pt-12 md:flex-row md:items-end">
++      <section className="shell py-16 md:py-20">
++        <div className="flex flex-col items-start justify-between gap-8 border-t border-line-soft pt-10 md:flex-row md:items-end">
+           <div>
+-            <h2 className="max-w-[480px] font-display text-[clamp(1.8rem,3.6vw,2.6rem)] leading-[1.15]">
++            <h2 className="max-w-[480px] font-display text-[clamp(1.7rem,3.2vw,2.4rem)]">
+               {t.closingTitle}
+             </h2>
+-            <p className="mt-4 max-w-[440px] text-[13.5px] leading-[1.95] text-mist">{t.closingBody}</p>
++            <p className="mt-3 max-w-[460px] text-[15px] leading-[1.9] text-mist">{t.closingBody}</p>
+           </div>
+           <div className="flex flex-wrap gap-3">
+             <Link href={href(locale, "/contact")} className="btn btn-primary">
+--- docs/unslop-backups/baseline/components/showcase-rotator.tsx	2026-12-19 01:03:23.404543400 +0330
++++ components/showcase-rotator.tsx	2026-12-19 01:19:08.365729200 +0330
+@@ -2,7 +2,7 @@
+ 
+ import Image from "next/image";
+ import Link from "next/link";
+-import { useEffect, useRef, useState } from "react";
++import { useRef, useState } from "react";
+ import { ArrowRight } from "@/components/icons";
+ 
+ export interface ShowcaseItem {
+@@ -17,14 +17,10 @@
+   href: string;
+ }
+ 
+-const DWELL = 6500;
+-
+ /**
+- * The bundle block used to show one fixed product. It now walks through the
+- * selected products on its own and can be moved by swiping or with the small
+- * index bars. It never stops for the pointer: hovering used to pause it, and a
+- * focused dot could keep it paused for good. Only a hidden tab or reduced
+- * motion stops the walk.
++ * The bundle block walks through the ready-made sets and the editorial
++ * selection. Visitors move it by swiping or with the index buttons; nothing
++ * changes on its own, so the page stays still while someone reads it.
+  */
+ export function ShowcaseRotator({
+   items,
+@@ -34,36 +30,9 @@
+   labels: { cta: string; all: string; allHref: string; save: string };
+ }) {
+   const [index, setIndex] = useState(0);
+-  const [visible, setVisible] = useState(true);
+-  const [reduce, setReduce] = useState(false);
+   const startX = useRef<number | null>(null);
+   const count = items.length;
+ 
+-  // One timeout per slide: a manual jump or a new tab focus restarts the full
+-  // dwell time, so the bar and the slide can never drift apart.
+-  useEffect(() => {
+-    if (count < 2 || reduce || !visible) return;
+-    const id = window.setTimeout(() => {
+-      setIndex((current) => (current + 1) % count);
+-    }, DWELL);
+-    return () => window.clearTimeout(id);
+-  }, [index, count, reduce, visible]);
+-
+-  useEffect(() => {
+-    const onVisibility = () => setVisible(document.visibilityState !== "hidden");
+-    onVisibility();
+-    document.addEventListener("visibilitychange", onVisibility);
+-    return () => document.removeEventListener("visibilitychange", onVisibility);
+-  }, []);
+-
+-  useEffect(() => {
+-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+-    const sync = () => setReduce(media.matches);
+-    sync();
+-    media.addEventListener("change", sync);
+-    return () => media.removeEventListener("change", sync);
+-  }, []);
+-
+   const item = items[index];
+   if (!item) return null;
+ 
+@@ -74,7 +43,7 @@
+   return (
+     <section className="shell">
+       <div
+-        className="rgb-frame relative grid overflow-hidden bg-ink-soft lg:grid-cols-[1fr_0.9fr]"
++        className="panel grid overflow-hidden bg-ink-soft lg:grid-cols-[1fr_0.9fr]"
+         onPointerDown={(event) => {
+           startX.current = event.clientX;
+         }}
+@@ -92,32 +61,30 @@
+           startX.current = null;
+         }}
+       >
+-        <div className="relative z-10 bg-ink-soft p-8 md:p-12">
++        <div className="relative z-10 p-6 sm:p-8 md:p-12">
+           <div key={item.slug} className="showcase-in">
+             <p className="eyebrow">{item.tag}</p>
+-            <h2 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.4rem)] leading-[1.15]">
+-              {item.name}
+-            </h2>
+-            <p className="mt-4 max-w-[420px] text-[13px] leading-[1.95] text-mist">{item.blurb}</p>
+-            <div className="mt-6 flex flex-wrap items-baseline gap-3">
+-              <span className="font-display text-[22px] tabular-nums">{item.price}</span>
++            <h2 className="mt-3 font-display text-[clamp(1.6rem,3vw,2.3rem)]">{item.name}</h2>
++            <p className="mt-3 max-w-[420px] text-[15px] leading-[1.9] text-mist">{item.blurb}</p>
++            <div className="mt-5 flex flex-wrap items-baseline gap-3">
++              <span className="font-display text-[24px] tabular-nums">{item.price}</span>
+               {item.compareAt && (
+                 <>
+-                  <span className="text-[12px] text-dim line-through tabular-nums">{item.compareAt}</span>
++                  <span className="text-[13px] text-dim line-through tabular-nums">{item.compareAt}</span>
+                   {item.save && (
+-                    <span className="text-[11px] text-signal">
++                    <span className="text-[13px] text-signal">
+                       {labels.save} {item.save}
+                     </span>
+                   )}
+                 </>
+               )}
+             </div>
+-            <div className="mt-7 flex flex-wrap gap-3">
+-              <Link href={item.href} data-cursor-label={labels.cta} className="btn btn-primary">
++            <div className="mt-6 flex flex-wrap gap-3">
++              <Link href={item.href} className="btn btn-primary">
+                 {labels.cta}
+                 <ArrowRight className="h-4 w-4 rtl-flip" />
+               </Link>
+-              <Link href={labels.allHref} data-cursor-label={labels.all} className="btn btn-ghost">
++              <Link href={labels.allHref} className="btn btn-ghost">
+                 {labels.all}
+               </Link>
+             </div>
+@@ -133,21 +100,14 @@
+                     type="button"
+                     onClick={() => setIndex(entryIndex)}
+                     aria-label={entry.name}
+-                    data-cursor-label={labels.cta}
+                     aria-current={current ? "true" : undefined}
+-                    className={`relative h-[3px] overflow-hidden rounded-full bg-line transition-all duration-300 ${
+-                      current ? "w-14" : "w-5 hover:bg-dim"
+-                    }`}
++                    className={`h-6 px-0.5`}
+                   >
+-                    {current &&
+-                      (reduce ? (
+-                        <span className="absolute inset-0 bg-signal" />
+-                      ) : (
+-                        <span
+-                          key={entry.slug}
+-                          className="dot-fill absolute inset-y-0 start-0 bg-signal"
+-                        />
+-                      ))}
++                    <span
++                      className={`block h-0.5 rounded-full transition-colors duration-150 ${
++                        current ? "w-8 bg-signal" : "w-4 bg-line hover:bg-dim"
++                      }`}
++                    />
+                   </button>
+                 );
+               })}
+@@ -155,10 +115,7 @@
+           )}
+         </div>
+ 
+-        {/* No sweeping light band here: its clipped edge used to read as a
+-            vertical line against the copy panel. The picture keeps its own
+-            slow push-in instead. */}
+-        <div className="relative min-h-[260px] select-none overflow-hidden bg-ink-soft">
++        <div className="relative min-h-[260px] select-none overflow-hidden bg-surface-2">
+           <div key={item.slug} className="showcase-img absolute inset-0">
+             <Image
+               src={item.image}
+@@ -169,7 +126,6 @@
+               className="object-cover"
+             />
+           </div>
+-          <div className="absolute inset-0 bg-gradient-to-r from-ink-soft via-transparent to-transparent rtl:bg-gradient-to-l" />
+         </div>
+       </div>
+     </section>
+--- docs/unslop-backups/baseline/components/motion.tsx	2026-12-19 01:03:23.401223100 +0330
++++ components/motion.tsx	2026-12-19 01:19:08.271609400 +0330
+@@ -1,91 +1,69 @@
+ /**
+- * Animated SVG set. Every piece is decorative (aria-hidden) and driven by CSS
+- * keyframes, so it stops entirely under prefers-reduced-motion.
++ * Quiet line drawings used as supporting marks. They are static, inherit the
++ * text colour and never loop or pulse, so they stay still under reading.
+  */
+ 
+ type Props = { className?: string };
+ 
+-/** Polling sweep: a radar arc rotating over a sensor grid. */
++/** Sensor grid with one measured point. */
+ export function SensorSweep({ className = "" }: Props) {
+   return (
+     <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
+-      <defs>
+-        <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+-          <stop offset="0%" stopColor="#7fc8ff" stopOpacity="0" />
+-          <stop offset="100%" stopColor="#7fc8ff" stopOpacity="0.75" />
+-        </linearGradient>
+-      </defs>
+-      <circle cx="60" cy="60" r="46" stroke="currentColor" strokeOpacity="0.18" />
+-      <circle cx="60" cy="60" r="30" stroke="currentColor" strokeOpacity="0.14" />
++      <circle cx="60" cy="60" r="46" stroke="currentColor" strokeOpacity="0.22" />
++      <circle cx="60" cy="60" r="30" stroke="currentColor" strokeOpacity="0.16" />
+       <circle cx="60" cy="60" r="14" stroke="currentColor" strokeOpacity="0.12" />
+-      <path d="M60 14v92M14 60h92" stroke="currentColor" strokeOpacity="0.08" />
+-      <g className="anim-sweep" style={{ transformOrigin: "60px 60px" }}>
+-        <path d="M60 60 L60 14 A46 46 0 0 1 96 32 Z" fill="url(#sweep)" />
+-        <line x1="60" y1="60" x2="60" y2="14" stroke="#7fc8ff" strokeOpacity="0.7" />
+-      </g>
+-      <circle cx="60" cy="60" r="2.4" fill="#f5b971" />
+-      <circle cx="82" cy="48" r="1.8" fill="#f5b971" className="anim-ping" />
+-      <circle cx="44" cy="78" r="1.8" fill="#ff8fb4" className="anim-ping anim-delay-3" />
++      <path d="M60 14v92M14 60h92" stroke="currentColor" strokeOpacity="0.1" />
++      <path d="M60 60L92 30A46 46 0 0 0 60 14Z" fill="currentColor" fillOpacity="0.14" />
++      <circle cx="60" cy="60" r="2.4" fill="currentColor" />
++      <circle cx="82" cy="48" r="2" stroke="currentColor" strokeOpacity="0.6" />
+     </svg>
+   );
+ }
+ 
+-/** Twelve keycaps lighting in a diagonal wave. */
++/** Keyboard grid. */
+ export function KeycapWave({ className = "" }: Props) {
+-  const keys = Array.from({ length: 15 });
+   return (
+     <svg viewBox="0 0 160 96" className={className} fill="none" aria-hidden="true">
+-      {keys.map((_, index) => {
++      {Array.from({ length: 15 }).map((_, index) => {
+         const col = index % 5;
+         const row = Math.floor(index / 5);
+         return (
+-          <g key={index} transform={`translate(${8 + col * 30} ${8 + row * 28})`}>
+-            <rect
+-              width="26"
+-              height="24"
+-              rx="3"
+-              stroke="currentColor"
+-              strokeOpacity="0.35"
+-              fill="currentColor"
+-              fillOpacity="0.04"
+-            />
+-            <rect
+-              className="anim-keycap"
+-              x="3"
+-              y="3"
+-              width="20"
+-              height="18"
+-              rx="2"
+-              fill={col === 0 ? "#ff8fb4" : col === 4 ? "#7fc8ff" : "#f5b971"}
+-              style={{ animationDelay: `${(col + row) * 0.16}s` }}
+-            />
+-          </g>
++          <rect
++            key={index}
++            x={8 + col * 30}
++            y={8 + row * 28}
++            width="26"
++            height="24"
++            rx="4"
++            stroke="currentColor"
++            strokeOpacity="0.3"
++            fill="currentColor"
++            fillOpacity={index === 2 ? 0.22 : 0.04}
++          />
+         );
+       })}
+     </svg>
+   );
+ }
+ 
+-/** Audio equaliser. */
++/** Static level bars for the review summary. */
+ export function Waveform({ className = "", bars = 22 }: Props & { bars?: number }) {
++  const heights = [18, 30, 44, 26, 54, 38, 60, 34, 48, 22, 56, 40, 28, 50, 32, 46, 24, 42, 30, 20, 36, 16];
+   return (
+     <svg viewBox="0 0 220 80" className={className} fill="none" aria-hidden="true">
+       {Array.from({ length: bars }).map((_, index) => {
++        const height = heights[index % heights.length];
+         const x = 6 + index * ((220 - 12) / bars);
+         return (
+           <rect
+             key={index}
+-            className="anim-eq"
+             x={x}
+-            y="10"
++            y={40 - height / 2}
+             width="4"
+-            height="60"
++            height={height}
+             rx="2"
+-            fill={index % 7 === 0 ? "#ff8fb4" : index % 5 === 0 ? "#7fc8ff" : "#f5b971"}
+-            style={{
+-              animationDelay: `${(index % 9) * 0.11}s`,
+-              transformOrigin: "50% 50%",
+-            }}
++            fill="currentColor"
++            fillOpacity={index % 5 === 0 ? 0.55 : 0.28}
+           />
+         );
+       })}
+@@ -93,97 +71,79 @@
+   );
+ }
+ 
+-/** Aiming line drawn across a grid, with a moving dot. */
++/** Tracking curve on a grid. */
+ export function AimTrack({ className = "" }: Props) {
+   return (
+     <svg viewBox="0 0 240 120" className={className} fill="none" aria-hidden="true">
+-      <path d="M0 40h240M0 80h240M60 0v120M120 0v120M180 0v120" stroke="currentColor" strokeOpacity="0.08" />
++      <path d="M0 40h240M0 80h240M60 0v120M120 0v120M180 0v120" stroke="currentColor" strokeOpacity="0.1" />
+       <path
+-        className="anim-draw"
+         d="M18 96C54 96 62 34 104 34s42 52 84 52 34-44 34-44"
+-        stroke="#7fc8ff"
++        stroke="currentColor"
+         strokeWidth="1.6"
+         strokeLinecap="round"
+       />
+       <path
+-        className="anim-draw anim-delay-2"
+         d="M18 104C60 104 70 58 112 58s46 34 88 34"
+-        stroke="#f5b971"
++        stroke="currentColor"
+         strokeWidth="1.2"
+         strokeDasharray="4 5"
+-        strokeOpacity="0.7"
++        strokeOpacity="0.55"
+       />
+-      <circle cx="222" cy="42" r="3" fill="#ff8fb4" className="anim-ping" />
++      <circle cx="222" cy="42" r="3" fill="currentColor" />
+     </svg>
+   );
+ }
+ 
+-/** Ergonomics diagram: desk, screen and a neutral wrist line. */
++/** Desk and screen height diagram. */
+ export function PostureDiagram({ className = "" }: Props) {
+   return (
+     <svg viewBox="0 0 260 150" className={className} fill="none" aria-hidden="true">
+       <path d="M16 118h228" stroke="currentColor" strokeOpacity="0.35" />
+       <rect x="150" y="36" width="76" height="48" rx="3" stroke="currentColor" strokeOpacity="0.45" />
+       <path d="M188 84v26M170 110h36" stroke="currentColor" strokeOpacity="0.35" />
+-      <path d="M188 36v-8" stroke="#7fc8ff" strokeWidth="1.4" strokeDasharray="3 4" />
+-      <path
+-        className="anim-draw"
+-        d="M40 118v-16h34v-8h26"
+-        stroke="#f5b971"
+-        strokeWidth="1.6"
+-        strokeLinecap="round"
+-        strokeLinejoin="round"
+-      />
+-      <circle cx="100" cy="94" r="3.2" fill="#f5b971" />
++      <path d="M188 36v-8" stroke="currentColor" strokeWidth="1.4" strokeDasharray="3 4" />
++      <path d="M40 118v-16h34v-8h26" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
++      <circle cx="100" cy="94" r="3.2" fill="currentColor" />
+       <path d="M118 42h22M118 52h16" stroke="currentColor" strokeOpacity="0.3" />
+-      <path d="M118 62h26" stroke="#ff8fb4" strokeOpacity="0.8" strokeDasharray="3 4" />
++      <path d="M118 62h26" stroke="currentColor" strokeOpacity="0.5" strokeDasharray="3 4" />
+     </svg>
+   );
+ }
+ 
+-/** Latency ring used in spec callouts. */
++/** Latency dial with one filled arc. */
+ export function LatencyRing({ className = "" }: Props) {
+   return (
+     <svg viewBox="0 0 100 100" className={className} fill="none" aria-hidden="true">
+-      <circle cx="50" cy="50" r="38" stroke="currentColor" strokeOpacity="0.16" />
+-      <circle
+-        cx="50"
+-        cy="50"
+-        r="38"
+-        stroke="#f5b971"
++      <circle cx="50" cy="50" r="38" stroke="currentColor" strokeOpacity="0.2" />
++      <path
++        d="M50 12a38 38 0 0 1 32.9 19"
++        stroke="currentColor"
+         strokeWidth="2"
+         strokeLinecap="round"
+-        strokeDasharray="70 170"
+-        className="anim-spin"
+-        style={{ transformOrigin: "50px 50px" }}
+       />
+-      <circle cx="50" cy="50" r="24" stroke="currentColor" strokeOpacity="0.1" />
++      <circle cx="50" cy="50" r="24" stroke="currentColor" strokeOpacity="0.12" />
+       <path d="M50 30v20l12 8" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.4" />
+     </svg>
+   );
+ }
+ 
+-/** Brand mark: a stationary core with two orbiting particles. */
++/** Mark: a centre point inside two rings. */
+ export function OrbitMark({ className = "" }: Props) {
+   return (
+     <svg viewBox="0 0 60 60" className={className} fill="none" aria-hidden="true">
+-      <circle cx="30" cy="30" r="25" stroke="currentColor" strokeOpacity="0.2" />
+-      <circle cx="30" cy="30" r="16" stroke="currentColor" strokeOpacity="0.12" />
+-      <g className="anim-spin-slow" style={{ transformOrigin: "30px 30px" }}>
+-        <circle cx="30" cy="5" r="2.4" fill="#7fc8ff" />
+-        <circle cx="30" cy="55" r="1.8" fill="#ff8fb4" />
+-      </g>
+-      <circle cx="30" cy="30" r="3.2" fill="#f5b971" />
++      <circle cx="30" cy="30" r="25" stroke="currentColor" strokeOpacity="0.22" />
++      <circle cx="30" cy="30" r="16" stroke="currentColor" strokeOpacity="0.14" />
++      <circle cx="30" cy="30" r="3.2" fill="currentColor" />
++      <circle cx="30" cy="5" r="2" fill="currentColor" fillOpacity="0.55" />
+     </svg>
+   );
+ }
+ 
+-/** Downward scroll cue. */
++/** Scroll hint. */
+ export function ScrollCue({ className = "" }: Props) {
+   return (
+     <svg viewBox="0 0 24 44" className={className} fill="none" aria-hidden="true">
+       <rect x="9" y="2" width="6" height="14" rx="3" stroke="currentColor" strokeOpacity="0.35" />
+-      <circle cx="12" cy="7" r="1.6" fill="currentColor" className="anim-bob" />
+       <path d="M12 24v12M8 32l4 4 4-4" stroke="currentColor" strokeOpacity="0.4" strokeLinecap="round" />
+     </svg>
+   );

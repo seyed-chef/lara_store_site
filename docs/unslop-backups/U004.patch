@@ -1,0 +1,170 @@
+--- docs/unslop-backups/baseline/components/site-footer.tsx	2026-12-19 01:03:23.388809000 +0330
++++ components/site-footer.tsx	2026-12-19 01:19:08.374852300 +0330
+@@ -40,31 +40,25 @@
+   const notice = locale === "fa" ? settings.announcementFa : settings.announcementEn;
+ 
+   return (
+-    <footer className="relative mt-24 bg-ink-soft">
+-      <hr className="divider-soft" />
+-      <div className="shell py-14 md:py-20">
++    <footer className="mt-20 border-t border-line-soft bg-ink-soft">
++      <div className="shell py-12 md:py-16">
+         {notice && (
+-          <p className="mb-12 border-s border-signal/50 ps-4 text-[12.5px] leading-relaxed text-mist">
++          <p className="mb-10 border-s-2 border-signal ps-4 text-[14px] leading-[1.8] text-mist">
+             {notice}
+           </p>
+         )}
+-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] columns-rule">
++        <div className="columns-rule grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-8">
+           <div>
+-            <div className="flex items-baseline gap-2">
+-              <span className="font-display text-[15px] font-semibold tracking-[0.42em]">{copy.brand}</span>
+-              <span className="h-[5px] w-[5px] rounded-full bg-signal" />
+-            </div>
+-            <p className="mt-4 max-w-[280px] text-[13px] leading-relaxed text-mist">
+-              {copy.tagline}
+-            </p>
++            <span className="font-display text-[18px] font-semibold text-chalk">{copy.brand}</span>
++            <p className="mt-3 max-w-[300px] text-[14px] leading-[1.8] text-mist">{copy.tagline}</p>
+ 
+-            <div className="mt-6 flex gap-2">
++            <div className="mt-5 flex gap-2">
+               <a
+                 href="https://t.me/lara"
+                 target="_blank"
+                 rel="noreferrer"
+                 aria-label="Telegram"
+-                className="flex h-9 w-9 items-center justify-center border border-line text-mist transition-colors hover:border-mist/50 hover:text-chalk"
++                className="flex h-9 w-9 items-center justify-center rounded-[8px] border border-line text-mist transition-colors duration-150 hover:border-dim hover:text-chalk"
+               >
+                 <Telegram className="h-4 w-4" />
+               </a>
+@@ -73,7 +67,7 @@
+                 target="_blank"
+                 rel="noreferrer"
+                 aria-label="Instagram"
+-                className="flex h-9 w-9 items-center justify-center border border-line text-mist transition-colors hover:border-mist/50 hover:text-chalk"
++                className="flex h-9 w-9 items-center justify-center rounded-[8px] border border-line text-mist transition-colors duration-150 hover:border-dim hover:text-chalk"
+               >
+                 <Instagram className="h-4 w-4" />
+               </a>
+@@ -82,13 +76,13 @@
+                 target="_blank"
+                 rel="noreferrer"
+                 aria-label="WhatsApp"
+-                className="flex h-9 w-9 items-center justify-center border border-line text-mist transition-colors hover:border-mist/50 hover:text-chalk"
++                className="flex h-9 w-9 items-center justify-center rounded-[8px] border border-line text-mist transition-colors duration-150 hover:border-dim hover:text-chalk"
+               >
+                 <Whatsapp className="h-4 w-4" />
+               </a>
+             </div>
+ 
+-            <div className="mt-8 max-w-[300px]">
++            <div className="mt-6 max-w-[300px]">
+               <p className="eyebrow">{copy.newsletter}</p>
+               <div className="mt-3">
+                 <NewsletterForm />
+@@ -98,13 +92,12 @@
+ 
+           <div>
+             <p className="eyebrow">{copy.shop}</p>
+-            <ul className="mt-4 space-y-3">
++            <ul className="mt-3 space-y-1">
+               {categories.map((category) => (
+                 <li key={category.slug}>
+                   <Link
+                     href={href(locale, `/collections/${category.slug}`)}
+-                    data-cursor-label={`${chrome.cursor.category} · ${category.name}`}
+-                    className="hover-line text-[13px] text-mist transition-colors hover:text-chalk"
++                    className="hover-line inline-flex min-h-8 items-center text-[14px] text-mist"
+                   >
+                     {category.name}
+                   </Link>
+@@ -113,8 +106,7 @@
+               <li>
+                 <Link
+                   href={href(locale, "/collections/all")}
+-                  data-cursor-label={chrome.cursor.all}
+-                  className="text-[13px] text-mist transition-colors hover:text-chalk"
++                  className="hover-line inline-flex min-h-8 items-center text-[14px] text-mist"
+                 >
+                   {copy.allProducts}
+                 </Link>
+@@ -124,13 +116,12 @@
+ 
+           <div>
+             <p className="eyebrow">{copy.help}</p>
+-            <ul className="mt-4 space-y-3">
++            <ul className="mt-3 space-y-1">
+               {helpLinks.map((link) => (
+                 <li key={link.label}>
+                   <Link
+                     href={href(locale, link.href)}
+-                    data-cursor-label={link.label}
+-                    className="hover-line text-[13px] text-mist transition-colors hover:text-chalk"
++                    className="hover-line inline-flex min-h-8 items-center text-[14px] text-mist"
+                   >
+                     {link.label}
+                   </Link>
+@@ -141,13 +132,12 @@
+ 
+           <div>
+             <p className="eyebrow">{copy.company}</p>
+-            <ul className="mt-4 space-y-3">
++            <ul className="mt-3 space-y-1">
+               {companyLinks.map((link) => (
+                 <li key={link.label}>
+                   <Link
+                     href={href(locale, link.href)}
+-                    data-cursor-label={link.label}
+-                    className="hover-line text-[13px] text-mist transition-colors hover:text-chalk"
++                    className="hover-line inline-flex min-h-8 items-center text-[14px] text-mist"
+                   >
+                     {link.label}
+                   </Link>
+@@ -155,8 +145,8 @@
+               ))}
+             </ul>
+ 
+-            <address className="mt-6 space-y-1.5 text-[11px] leading-relaxed text-dim not-italic">
+-              <p className="max-w-[210px]">{copy.contact}</p>
++            <address className="mt-5 space-y-1.5 text-[13px] leading-[1.9] text-dim not-italic">
++              <p className="max-w-[220px]">{copy.contact}</p>
+               <p dir="ltr" className="tabular-nums">
+                 {settings.supportPhone || copy.phone}
+               </p>
+@@ -166,17 +156,17 @@
+           </div>
+         </div>
+ 
+-        <p className="mt-14 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-dim">
++        <p className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-dim">
+           <span>{copy.tickerShipping}</span>
+-          <span aria-hidden="true" className="h-3 w-px bg-gradient-to-b from-transparent via-line to-transparent" />
++          <span aria-hidden="true" className="h-3 w-px bg-line" />
+           <span>{copy.tickerReturns}</span>
+-          <span aria-hidden="true" className="h-3 w-px bg-gradient-to-b from-transparent via-line to-transparent" />
++          <span aria-hidden="true" className="h-3 w-px bg-line" />
+           <span>{copy.tickerSupport}</span>
+         </p>
+ 
+-        <hr className="divider-soft mt-7" />
++        <hr className="mt-6 border-0 border-t border-line-soft" />
+ 
+-        <div className="mt-7 flex flex-col gap-3 text-[11px] text-dim sm:flex-row sm:items-center sm:justify-between">
++        <div className="mt-6 flex flex-col gap-2 text-[13px] text-dim sm:flex-row sm:items-center sm:justify-between">
+           <p>{copy.rights}</p>
+           <p className="max-w-[440px] sm:text-end">{copy.concept}</p>
+         </div>
+--- docs/unslop-backups/baseline/components/newsletter-form.tsx	2026-12-19 01:03:23.388809000 +0330
++++ components/newsletter-form.tsx	2026-12-19 01:19:08.283029300 +0330
+@@ -10,7 +10,7 @@
+   const [status, setStatus] = useState<"idle" | "saved">("idle");
+ 
+   if (status === "saved") {
+-    return <p className="border border-line px-4 py-3 text-[12px] text-mist">{chrome.newsletter.saved}</p>;
++    return <p className="border border-line px-4 py-3 text-[13px] text-mist">{chrome.newsletter.saved}</p>;
+   }
+ 
+   return (

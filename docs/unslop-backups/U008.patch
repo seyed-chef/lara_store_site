@@ -1,0 +1,969 @@
+--- docs/unslop-backups/baseline/components/checkout-form.tsx	2026-12-19 01:03:23.404543400 +0330
++++ components/checkout-form.tsx	2026-12-19 01:19:08.207033500 +0330
+@@ -246,7 +246,7 @@
+           <h1 className="mt-3 font-display text-[26px] leading-tight">{copy.successTitle}</h1>
+           <p className="mt-3 text-[13px] leading-[1.95] text-mist">{copy.successBody}</p>
+ 
+-          <dl className="mt-8 space-y-2 border-t border-line-soft pt-5 text-[12.5px]">
++          <dl className="mt-8 space-y-2 border-t border-line-soft pt-5 text-[13px]">
+             <div className="flex justify-between gap-4">
+               <dt className="text-dim">{copy.orderNumber}</dt>
+               <dd dir="ltr" className="text-chalk tabular-nums">
+@@ -262,7 +262,7 @@
+                 <dt className="text-dim">
+                   {copy.couponDiscount}
+                   {placed.couponCode ? (
+-                    <span dir="ltr" className="ms-1.5 text-[10.5px]">
++                    <span dir="ltr" className="ms-1.5 text-[13px]">
+                       ({placed.couponCode})
+                     </span>
+                   ) : null}
+@@ -278,7 +278,7 @@
+ 
+           <ul className="mt-4 space-y-1.5 border-t border-line-soft pt-4">
+             {placed.items.map((item, index) => (
+-              <li key={`${item.name}-${index}`} className="flex justify-between gap-4 text-[11.5px] text-dim">
++              <li key={`${item.name}-${index}`} className="flex justify-between gap-4 text-[13px] text-dim">
+                 <span>
+                   {toLocaleDigits(item.qty, locale)} × {item.name}
+                   {item.variant ? ` · ${item.variant}` : ""}
+@@ -288,7 +288,7 @@
+             ))}
+           </ul>
+ 
+-          <div className="mt-5 space-y-2 border-t border-line-soft pt-4 text-[11px] leading-relaxed text-mist">
++          <div className="mt-5 space-y-2 border-t border-line-soft pt-4 text-[13px] leading-relaxed text-mist">
+             <p className="flex items-center gap-2">
+               <Truck className="h-3.5 w-3.5 shrink-0 text-signal" />
+               {chrome.pdp.shipsFrom}
+@@ -376,7 +376,7 @@
+                   aria-describedby={fieldErrors.name ? "checkout-name-error" : undefined}
+                 />
+                 {fieldErrors.name && (
+-                  <span id="checkout-name-error" role="alert" className="mt-1.5 block text-[11px] text-signal">
++                  <span id="checkout-name-error" role="alert" className="mt-1.5 block text-[13px] text-signal">
+                     {fieldErrors.name}
+                   </span>
+                 )}
+@@ -398,11 +398,11 @@
+                   aria-describedby={fieldErrors.phone ? "checkout-phone-error" : undefined}
+                 />
+                 {fieldErrors.phone ? (
+-                  <span id="checkout-phone-error" role="alert" className="mt-1.5 block text-[11px] text-signal">
++                  <span id="checkout-phone-error" role="alert" className="mt-1.5 block text-[13px] text-signal">
+                     {fieldErrors.phone}
+                   </span>
+                 ) : (
+-                  <span className="mt-1.5 block text-[10px] text-dim">{copy.phoneHint}</span>
++                  <span className="mt-1.5 block text-[13px] text-dim">{copy.phoneHint}</span>
+                 )}
+               </label>
+               <label className="block sm:col-span-2">
+@@ -438,7 +438,7 @@
+                   aria-describedby={fieldErrors.city ? "checkout-city-error" : undefined}
+                 />
+                 {fieldErrors.city && (
+-                  <span id="checkout-city-error" role="alert" className="mt-1.5 block text-[11px] text-signal">
++                  <span id="checkout-city-error" role="alert" className="mt-1.5 block text-[13px] text-signal">
+                     {fieldErrors.city}
+                   </span>
+                 )}
+@@ -458,7 +458,7 @@
+                   aria-describedby={fieldErrors.postal ? "checkout-postal-error" : undefined}
+                 />
+                 {fieldErrors.postal && (
+-                  <span id="checkout-postal-error" role="alert" className="mt-1.5 block text-[11px] text-signal">
++                  <span id="checkout-postal-error" role="alert" className="mt-1.5 block text-[13px] text-signal">
+                     {fieldErrors.postal}
+                   </span>
+                 )}
+@@ -479,7 +479,7 @@
+                   aria-describedby={fieldErrors.address ? "checkout-address-error" : undefined}
+                 />
+                 {fieldErrors.address && (
+-                  <span id="checkout-address-error" role="alert" className="mt-1.5 block text-[11px] text-signal">
++                  <span id="checkout-address-error" role="alert" className="mt-1.5 block text-[13px] text-signal">
+                     {fieldErrors.address}
+                   </span>
+                 )}
+@@ -522,8 +522,8 @@
+                     onChange={() => setPayment(value)}
+                     className="sr-only"
+                   />
+-                  <span className="block text-[12.5px] text-chalk">{label}</span>
+-                  <span className="mt-1 block text-[10.5px] leading-relaxed text-dim">{note}</span>
++                  <span className="block text-[13px] text-chalk">{label}</span>
++                  <span className="mt-1 block text-[13px] leading-relaxed text-dim">{note}</span>
+                 </label>
+               ))}
+             </div>
+@@ -553,8 +553,8 @@
+                     onChange={() => setShippingMethod(value)}
+                     className="sr-only"
+                   />
+-                  <span className="block text-[12.5px] text-chalk">{label}</span>
+-                  <span className="mt-1 block text-[10.5px] leading-relaxed text-dim">{note}</span>
++                  <span className="block text-[13px] text-chalk">{label}</span>
++                  <span className="mt-1 block text-[13px] leading-relaxed text-dim">{note}</span>
+                 </label>
+               ))}
+             </div>
+@@ -563,13 +563,13 @@
+           {error && (
+             <p
+               role="alert"
+-              className="border border-signal/40 bg-signal-soft px-3 py-2 text-[12px] leading-relaxed text-signal"
++              className="border border-signal/40 bg-signal-soft px-3 py-2 text-[13px] leading-relaxed text-signal"
+             >
+               {error}
+             </p>
+           )}
+ 
+-          <p className="text-[11px] leading-relaxed text-dim">{copy.paymentNote}</p>
++          <p className="text-[13px] leading-relaxed text-dim">{copy.paymentNote}</p>
+ 
+           <div className="lg:hidden">
+             <button type="submit" disabled={pending} className="btn btn-primary w-full disabled:opacity-60">
+@@ -584,7 +584,7 @@
+             <h2 className="font-display text-[15px]">{chrome.cartPage.summary}</h2>
+             <ul className="mt-4 space-y-2 border-t border-line-soft pt-4">
+               {lines.map((line) => (
+-                <li key={lineId(line)} className="flex justify-between gap-3 text-[12px]">
++                <li key={lineId(line)} className="flex justify-between gap-3 text-[13px]">
+                   <span dir="auto" className="text-mist">
+                     {toLocaleDigits(line.qty, locale)} × {line.name}
+                     {line.variant ? ` · ${line.variant}` : ""}
+@@ -596,7 +596,7 @@
+               ))}
+             </ul>
+ 
+-            <div className="mt-4 space-y-2 border-t border-line-soft pt-4 text-[12.5px]">
++            <div className="mt-4 space-y-2 border-t border-line-soft pt-4 text-[13px]">
+               <div className="flex justify-between text-mist">
+                 <span>{chrome.cart.subtotal}</span>
+                 <span className="tabular-nums">{formatPrice(subtotal, locale)}</span>
+@@ -608,13 +608,13 @@
+                 </span>
+               </div>
+               {remaining > 0 && (
+-                <p className="text-[10.5px] leading-relaxed text-dim">
++                <p className="text-[13px] leading-relaxed text-dim">
+                   {formatPrice(remaining, locale)} {chrome.cart.freeShipLeft}
+                 </p>
+               )}
+               <div className="border-t border-line-soft pt-3">
+                 {coupon ? (
+-                  <div className="flex items-center justify-between gap-2 text-[12px]">
++                  <div className="flex items-center justify-between gap-2 text-[13px]">
+                     <span className="text-signal">
+                       {copy.couponApplied} · <span dir="ltr">{coupon.code}</span>
+                     </span>
+@@ -625,7 +625,7 @@
+                         setCouponInput("");
+                         setCouponError(null);
+                       }}
+-                      className="text-[10.5px] text-dim underline decoration-line underline-offset-4 hover:text-chalk"
++                      className="text-[13px] text-dim underline decoration-line underline-offset-4 hover:text-chalk"
+                     >
+                       {copy.couponRemove}
+                     </button>
+@@ -645,20 +645,20 @@
+                       aria-label={copy.couponLabel}
+                       dir="ltr"
+                       maxLength={24}
+-                      className="field min-w-0 flex-1 text-[12px] uppercase"
++                      className="field min-w-0 flex-1 text-[13px]"
+                     />
+                     <button
+                       type="button"
+                       onClick={() => void applyCoupon()}
+                       disabled={couponBusy || !couponInput.trim()}
+-                      className="btn btn-ghost shrink-0 px-3 py-2 text-[11px] disabled:opacity-50"
++                      className="btn btn-ghost shrink-0 px-3 py-2 text-[13px] disabled:opacity-50"
+                     >
+                       {couponBusy ? copy.couponApplying : copy.couponApply}
+                     </button>
+                   </div>
+                 )}
+                 {couponError && (
+-                  <p role="alert" className="mt-2 text-[10.5px] leading-relaxed text-signal">
++                  <p role="alert" className="mt-2 text-[13px] leading-relaxed text-signal">
+                     {couponError}
+                   </p>
+                 )}
+@@ -680,13 +680,13 @@
+               <ArrowRight className="h-4 w-4 rtl-flip" />
+             </button>
+ 
+-            <p className="mt-3 flex items-start gap-2 text-[10px] leading-relaxed text-dim">
++            <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-dim">
+               <Shield className="mt-0.5 h-3.5 w-3.5 shrink-0 text-signal" />
+               {copy.secureNote}
+             </p>
+ 
+             {!prefill && (
+-              <p className="mt-4 border-t border-line-soft pt-4 text-[11px] leading-relaxed text-dim">
++              <p className="mt-4 border-t border-line-soft pt-4 text-[13px] leading-relaxed text-dim">
+                 {copy.guestNote}{" "}
+                 <Link href={path("/login")} className="text-mist underline decoration-line underline-offset-4 hover:text-chalk">
+                   {copy.guestLink}
+--- docs/unslop-backups/baseline/components/auth-form.tsx	2026-12-19 01:03:23.401223100 +0330
++++ components/auth-form.tsx	2026-12-19 01:19:08.177315300 +0330
+@@ -227,7 +227,7 @@
+               role="tab"
+               aria-selected={active}
+               onClick={() => switchMode(name)}
+-              className={`relative -mb-px pb-3 text-[12.5px] transition-colors ${
++              className={`relative -mb-px pb-3 text-[13px] transition-colors ${
+                 active ? "text-chalk" : "text-dim hover:text-mist"
+               }`}
+             >
+@@ -240,21 +240,21 @@
+             </button>
+           );
+         })}
+-        <span className="ms-auto pb-3 font-display text-[9px] tracking-[0.3em] text-dim">LARA ID</span>
++        <span className="ms-auto pb-3 font-display text-[13px] text-dim">LARA</span>
+       </div>
+ 
+-      <h1 className="mt-7 font-display text-[26px] leading-tight">{title}</h1>
++      <h1 className="mt-6 font-display text-[26px] leading-[1.4]">{title}</h1>
+       {mode === "verify" ? (
+-        <ol className="mt-5 flex items-center gap-2.5 text-[10.5px] text-dim">
++        <ol className="mt-5 flex items-center gap-2.5 text-[13px] text-dim">
+           <li className="flex items-center gap-1.5">
+-            <span className="flex h-5 w-5 items-center justify-center rounded-full border border-line text-[9px]">
++            <span className="flex h-5 w-5 items-center justify-center rounded-full border border-line text-[13px]">
+               <Check className="h-3 w-3" />
+             </span>
+             {copy.stepAccount}
+           </li>
+           <span className="h-px w-5 bg-line" />
+           <li className="flex items-center gap-1.5 text-chalk">
+-            <span className="flex h-5 w-5 items-center justify-center rounded-full border border-signal text-[9px] text-signal">
++            <span className="flex h-5 w-5 items-center justify-center rounded-full border border-signal text-[13px] text-signal">
+               ۲
+             </span>
+             {copy.stepCode}
+@@ -262,18 +262,18 @@
+         </ol>
+       ) : null}
+ 
+-      <p className="mt-2.5 text-[12.5px] leading-[1.9] text-mist">{lead}</p>
++      <p className="mt-2.5 text-[13px] leading-[1.9] text-mist">{lead}</p>
+ 
+       {isCodeStep ? (
+-        <div className="mt-4 flex items-center gap-3 border border-line bg-surface px-3.5 py-2.5">
+-          <span className="text-[10px] text-dim">{copy.email}</span>
+-          <span dir="ltr" className="truncate text-[12px] text-chalk">
++        <div className="mt-4 flex items-center gap-3 rounded-[10px] border border-line bg-surface px-3.5 py-2.5">
++          <span className="text-[13px] text-dim">{copy.email}</span>
++          <span dir="ltr" className="truncate text-[13px] text-chalk">
+             {email}
+           </span>
+           <button
+             type="button"
+             onClick={() => switchMode("login")}
+-            className="ms-auto shrink-0 text-[10.5px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
++            className="ms-auto shrink-0 text-[13px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
+           >
+             {copy.changeEmail}
+           </button>
+@@ -332,7 +332,7 @@
+               maxLength={6}
+               autoFocus
+             />
+-            <span className="mt-2 flex items-center justify-between gap-3 text-[10.5px] text-dim">
++            <span className="mt-2 flex items-center justify-between gap-3 text-[13px] text-dim">
+               <span>{copy.codeHint}</span>
+               <span dir="ltr" className="tabular-nums">
+                 {code.length}/6
+@@ -355,7 +355,7 @@
+                 value={password}
+                 onChange={(event) => setPassword(event.target.value)}
+                 placeholder="••••••••"
+-                className="field pr-11 text-start"
++                className="field pe-11 text-start"
+                 minLength={mode === "login" ? 1 : 8}
+                 maxLength={72}
+               />
+@@ -364,13 +364,13 @@
+                 onClick={() => setShowPassword((value) => !value)}
+                 aria-label={showPassword ? copy.hidePassword : copy.showPassword}
+                 aria-pressed={showPassword}
+-                className="absolute top-1/2 right-1 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-dim transition-colors hover:text-chalk"
++                className="absolute top-1/2 end-1 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[8px] text-dim transition-colors duration-150 hover:text-chalk"
+               >
+                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+               </button>
+             </span>
+             {mode !== "login" && (
+-              <span className="mt-1.5 block text-[10px] leading-relaxed text-dim">
++              <span className="mt-1.5 block text-[13px] leading-relaxed text-dim">
+                 {copy.passwordPlaceholder}
+               </span>
+             )}
+@@ -380,21 +380,21 @@
+         {error && (
+           <p
+             role="alert"
+-            className="border-s-2 border-signal bg-signal-soft px-3 py-2 text-[11.5px] leading-relaxed text-signal"
++            className="border-s-2 border-signal bg-signal-soft px-3 py-2 text-[13px] leading-relaxed text-signal"
+           >
+             {error}
+           </p>
+         )}
+ 
+         {info && !error && (
+-          <p className="border-s-2 border-line bg-surface px-3 py-2 text-[11.5px] leading-relaxed text-mist">
++          <p className="border-s-2 border-line bg-surface px-3 py-2 text-[13px] leading-relaxed text-mist">
+             {info}
+           </p>
+         )}
+ 
+         {devCode && (
+           <div className="border border-dashed border-signal/45 bg-signal-soft px-3 py-2.5">
+-            <p className="text-[10.5px] leading-relaxed text-dim">{copy.devCodeTitle}</p>
++            <p className="text-[13px] leading-relaxed text-dim">{copy.devCodeTitle}</p>
+             <div className="mt-1.5 flex items-center justify-between gap-3">
+               <span
+                 dir="ltr"
+@@ -409,13 +409,13 @@
+                     setCode(devCode);
+                     setError(null);
+                   }}
+-                  className="shrink-0 border border-line px-2.5 py-1.5 text-[10.5px] text-mist transition-colors hover:border-mist/40 hover:text-chalk"
++                  className="shrink-0 border border-line px-2.5 py-1.5 text-[13px] text-mist transition-colors hover:border-mist/40 hover:text-chalk"
+                 >
+                   {copy.devCodeUse}
+                 </button>
+               )}
+             </div>
+-            <p className="mt-1.5 text-[10px] leading-relaxed text-dim">{copy.devCodeHint}</p>
++            <p className="mt-1.5 text-[13px] leading-relaxed text-dim">{copy.devCodeHint}</p>
+           </div>
+         )}
+ 
+@@ -435,7 +435,7 @@
+         </button>
+ 
+         {(mode === "verify" || mode === "reset") && (
+-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
++          <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+             <button
+               type="button"
+               onClick={() => void resend(mode === "verify" ? "verify_email" : "reset_password")}
+@@ -460,7 +460,7 @@
+           <button
+             type="button"
+             onClick={() => switchMode("forgot")}
+-            className="block w-full text-start text-[11px] text-dim transition-colors hover:text-chalk"
++            className="block w-full text-start text-[13px] text-dim transition-colors hover:text-chalk"
+           >
+             {copy.forgot}
+           </button>
+@@ -470,7 +470,7 @@
+           <button
+             type="button"
+             onClick={() => switchMode("login")}
+-            className="block w-full text-start text-[11px] text-dim transition-colors hover:text-chalk"
++            className="block w-full text-start text-[13px] text-dim transition-colors hover:text-chalk"
+           >
+             {copy.backToLogin}
+           </button>
+@@ -479,7 +479,7 @@
+ 
+       {mode === "login" || mode === "register" ? (
+         <>
+-          <div className="mt-6 flex items-center gap-3 text-[10px] text-dim">
++          <div className="mt-6 flex items-center gap-3 text-[13px] text-dim">
+             <span className="h-px flex-1 bg-line-soft" />
+             {copy.or}
+             <span className="h-px flex-1 bg-line-soft" />
+@@ -487,7 +487,7 @@
+ 
+           <Link
+             href={path("/collections/all")}
+-            className="mt-4 flex h-11 w-full items-center justify-center gap-2 border border-line text-[12px] text-mist transition-colors hover:border-mist/40 hover:text-chalk"
++            className="mt-4 flex h-11 w-full items-center justify-center gap-2 border border-line text-[13px] text-mist transition-colors hover:border-mist/40 hover:text-chalk"
+           >
+             {copy.guest}
+             <ArrowRight className="h-3.5 w-3.5 rtl-flip" />
+@@ -495,11 +495,11 @@
+         </>
+       ) : null}
+ 
+-      <p className="mt-6 flex items-start gap-2 border-t border-line-soft pt-5 text-[10.5px] leading-[1.9] text-dim">
++      <p className="mt-6 flex items-start gap-2 border-t border-line-soft pt-5 text-[13px] leading-[1.9] text-dim">
+         <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-signal" />
+         {copy.securityNote}
+       </p>
+-      <p className="mt-3 text-[10.5px] leading-[1.9] text-dim">{copy.adminHint}</p>
++      <p className="mt-3 text-[13px] leading-[1.9] text-dim">{copy.adminHint}</p>
+     </div>
+   );
+ }
+--- docs/unslop-backups/baseline/components/account-view.tsx	2026-12-19 01:03:23.404543400 +0330
++++ components/account-view.tsx	2026-12-19 01:19:08.110280200 +0330
+@@ -313,7 +313,7 @@
+       type="button"
+       onClick={() => setTab(value)}
+       aria-current={tab === value ? "page" : undefined}
+-      className={`-mb-px border-b-2 px-1 pb-3 text-[12px] transition-colors ${
++      className={`-mb-px border-b-2 px-1 pb-3 text-[13px] transition-colors ${
+         tab === value
+           ? "border-chalk text-chalk"
+           : "border-transparent text-dim hover:text-chalk"
+@@ -338,20 +338,20 @@
+           <div className="border border-line bg-ink-soft p-5">
+             <p className="eyebrow">{copy.profile}</p>
+             <p className="mt-3 font-display text-[18px] text-chalk">{user.name}</p>
+-            <p dir="ltr" className="mt-1 truncate text-[12px] text-mist">
++            <p dir="ltr" className="mt-1 truncate text-[13px] text-mist">
+               {user.email}
+             </p>
+             {user.phone && (
+-              <p dir="ltr" className="mt-1 text-[12px] text-mist tabular-nums">
++              <p dir="ltr" className="mt-1 text-[13px] text-mist tabular-nums">
+                 {user.phone}
+               </p>
+             )}
+-            <span className="mt-3 inline-flex items-center gap-1.5 border border-signal/40 px-2 py-0.5 text-[10px] text-signal">
++            <span className="mt-3 inline-flex items-center gap-1.5 border border-signal/40 px-2 py-0.5 text-[13px] text-signal">
+               <Check className="h-3 w-3" />
+               {copy.emailVerified}
+             </span>
+ 
+-            <dl className="mt-5 space-y-2 border-t border-line-soft pt-4 text-[11.5px]">
++            <dl className="mt-5 space-y-2 border-t border-line-soft pt-4 text-[13px]">
+               <div className="flex justify-between gap-3">
+                 <dt className="text-dim">{copy.memberSince}</dt>
+                 <dd className="text-mist">{formatDate(user.createdAt, locale)}</dd>
+@@ -365,7 +365,7 @@
+             </dl>
+ 
+             {user.role === "ADMIN" && (
+-              <Link href={path("/admin")} className="btn btn-ghost mt-5 w-full text-[12px]">
++              <Link href={path("/admin")} className="btn btn-ghost mt-5 w-full text-[13px]">
+                 {copy.adminPanel}
+                 <ArrowRight className="h-4 w-4 rtl-flip" />
+               </Link>
+@@ -375,7 +375,7 @@
+               type="button"
+               onClick={signOut}
+               disabled={signingOut}
+-              className="mt-3 flex w-full items-center justify-center gap-2 border border-line px-4 py-2.5 text-[12px] text-mist transition-colors hover:border-mist/40 hover:text-chalk disabled:opacity-60"
++              className="mt-3 flex w-full items-center justify-center gap-2 border border-line px-4 py-2.5 text-[13px] text-mist transition-colors hover:border-mist/40 hover:text-chalk disabled:opacity-60"
+             >
+               <SignOut className="h-4 w-4 rtl-flip" />
+               {signingOut ? copy.loggingOut : copy.logout}
+@@ -394,7 +394,7 @@
+                 <p className="font-display text-[22px] leading-none text-chalk tabular-nums">
+                   {value === null ? "—" : toLocaleDigits(value as number, locale)}
+                 </p>
+-                <p className="mt-2 text-[10.5px] text-dim">{label}</p>
++                <p className="mt-2 text-[13px] text-dim">{label}</p>
+               </div>
+             ))}
+           </div>
+@@ -416,7 +416,7 @@
+                         key={value}
+                         type="button"
+                         onClick={() => setFilter(value)}
+-                        className={`border px-2.5 py-1 text-[10.5px] transition-colors ${
++                        className={`border px-2.5 py-1 text-[13px] transition-colors ${
+                           filter === value
+                             ? "border-chalk text-chalk"
+                             : "border-line text-dim hover:text-mist"
+@@ -430,14 +430,14 @@
+               </div>
+ 
+               {notice && (
+-                <p role="status" className="mt-4 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[11.5px] text-signal">
++                <p role="status" className="mt-4 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[13px] text-signal">
+                   {notice}
+                 </p>
+               )}
+ 
+               {failed && (
+                 <div className="mt-5 border border-line-soft p-6">
+-                  <p className="text-[12.5px] text-mist">{copy.loadFailed}</p>
++                  <p className="text-[13px] text-mist">{copy.loadFailed}</p>
+                   <button type="button" onClick={() => void load()} className="btn btn-ghost mt-4">
+                     {copy.retry}
+                   </button>
+@@ -447,7 +447,7 @@
+               {payError && (
+                 <p
+                   role="alert"
+-                  className="mt-4 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[11.5px] text-signal"
++                  className="mt-4 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[13px] text-signal"
+                 >
+                   {payError}
+                 </p>
+@@ -458,7 +458,7 @@
+                   {[0, 1].map((key) => (
+                     <div key={key} className="h-[92px] animate-pulse border border-line-soft bg-surface/40" />
+                   ))}
+-                  <p className="text-[11px] text-dim">{copy.loading}</p>
++                  <p className="text-[13px] text-dim">{copy.loading}</p>
+                 </div>
+               )}
+ 
+@@ -466,7 +466,7 @@
+                 <div className="mt-5 border border-line-soft bg-ink-soft p-8">
+                   <Truck className="h-6 w-6 text-dim" />
+                   <p className="mt-4 text-[14px] text-chalk">{copy.ordersEmpty}</p>
+-                  <p className="mt-2 max-w-[400px] text-[12px] leading-[1.9] text-mist">{copy.ordersEmptyBody}</p>
++                  <p className="mt-2 max-w-[400px] text-[13px] leading-[1.9] text-mist">{copy.ordersEmptyBody}</p>
+                   <Link href={path("/collections/all")} className="btn btn-primary mt-5">
+                     {copy.browse}
+                     <ArrowRight className="h-4 w-4 rtl-flip" />
+@@ -475,7 +475,7 @@
+               )}
+ 
+               {!failed && orders && orders.length > 0 && shownOrders.length === 0 && (
+-                <p className="mt-5 border border-line-soft bg-ink-soft p-5 text-[12px] text-mist">
++                <p className="mt-5 border border-line-soft bg-ink-soft p-5 text-[13px] text-mist">
+                   {copy.filterEmpty}
+                 </p>
+               )}
+@@ -491,18 +491,18 @@
+                         <div className="min-w-0">
+                           <div className="flex flex-wrap items-center gap-2">
+                             <span
+-                              className={`inline-flex border px-2 py-0.5 text-[10px] ${
++                              className={`inline-flex border px-2 py-0.5 text-[13px] ${
+                                 statusStyles[order.status] ?? "border-line text-mist"
+                               }`}
+                             >
+                               {copy.statuses[order.status] ?? order.status}
+                             </span>
+-                            <span dir="ltr" className="text-[12px] text-chalk tabular-nums">
++                            <span dir="ltr" className="text-[13px] text-chalk tabular-nums">
+                               {order.number}
+                             </span>
+-                            <span className="text-[10px] text-dim">{formatDate(order.createdAt, locale)}</span>
++                            <span className="text-[13px] text-dim">{formatDate(order.createdAt, locale)}</span>
+                           </div>
+-                          <p className="mt-1.5 text-[12px] text-mist">
++                          <p className="mt-1.5 text-[13px] text-mist">
+                             {toLocaleDigits(units, locale)} {copy.items} · {formatPrice(order.total, locale)}
+                           </p>
+                         </div>
+@@ -512,7 +512,7 @@
+                               type="button"
+                               onClick={() => void payAgain(order)}
+                               disabled={payingId === order.id}
+-                              className="btn btn-primary h-8 px-3 text-[11px] disabled:opacity-60"
++                              className="btn btn-primary h-8 px-3 text-[13px] disabled:opacity-60"
+                             >
+                               {payingId === order.id ? copy.paying : copy.payAgain}
+                             </button>
+@@ -521,7 +521,7 @@
+                             type="button"
+                             onClick={() => setOpenOrder(open ? null : order.id)}
+                             aria-expanded={open}
+-                            className="text-[11px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
++                            className="text-[13px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
+                           >
+                             {open ? copy.hideOrder : copy.viewOrder}
+                           </button>
+@@ -531,7 +531,7 @@
+                       {open && (
+                         <div className="mt-4 space-y-4 border border-line-soft bg-ink-soft p-4">
+                           {order.status === "CANCELLED" ? (
+-                            <p className="text-[11.5px] text-dim">{copy.cancelledNote}</p>
++                            <p className="text-[13px] text-dim">{copy.cancelledNote}</p>
+                           ) : (
+                             <ol className="flex gap-1">
+                               {STEPS.map((stepName, index) => {
+@@ -542,7 +542,7 @@
+                                     className="flex flex-1 flex-col items-center gap-1.5 text-center"
+                                   >
+                                     <span
+-                                      className={`flex h-6 w-6 items-center justify-center rounded-full border text-[10px] ${
++                                      className={`flex h-6 w-6 items-center justify-center rounded-full border text-[13px] ${
+                                         done
+                                           ? "border-signal bg-signal-soft text-signal"
+                                           : "border-line text-dim"
+@@ -554,7 +554,7 @@
+                                         toLocaleDigits(index + 1, locale)
+                                       )}
+                                     </span>
+-                                    <span className={`text-[10px] ${done ? "text-mist" : "text-dim"}`}>
++                                    <span className={`text-[13px] ${done ? "text-mist" : "text-dim"}`}>
+                                       {copy.timeline[stepName]}
+                                     </span>
+                                   </li>
+@@ -568,7 +568,7 @@
+                               {order.items.map((item) => (
+                                 <li
+                                   key={`${item.slug}-${item.variant ?? ""}`}
+-                                  className="flex justify-between gap-3 text-[11.5px]"
++                                  className="flex justify-between gap-3 text-[13px]"
+                                 >
+                                   <span className="text-mist">
+                                     {toLocaleDigits(item.qty, locale)} × {item.name}
+@@ -580,7 +580,7 @@
+                                 </li>
+                               ))}
+                             </ul>
+-                            <dl className="space-y-2 text-[11.5px]">
++                            <dl className="space-y-2 text-[13px]">
+                               <div className="flex justify-between gap-3">
+                                 <dt className="text-dim">{copy.subtotal}</dt>
+                                 <dd className="text-mist tabular-nums">{formatPrice(order.subtotal, locale)}</dd>
+@@ -590,7 +590,7 @@
+                                   <dt className="text-dim">
+                                     {copy.discount}
+                                     {order.couponCode ? (
+-                                      <span dir="ltr" className="ms-1.5 text-[10px]">
++                                      <span dir="ltr" className="ms-1.5 text-[13px]">
+                                         ({order.couponCode})
+                                       </span>
+                                     ) : null}
+@@ -626,11 +626,11 @@
+                               <div className="pt-1">
+                                 <dt className="text-dim">{copy.address}</dt>
+                                 <dd className="mt-0.5 text-mist">{order.address}</dd>
+-                                <dd className="text-[10px] text-dim">
++                                <dd className="text-[13px] text-dim">
+                                   {order.city}
+                                   {order.postalCode ? ` · ${order.postalCode}` : ""}
+                                 </dd>
+-                                {order.note && <dd className="mt-1 text-[10px] text-dim">{order.note}</dd>}
++                                {order.note && <dd className="mt-1 text-[13px] text-dim">{order.note}</dd>}
+                               </div>
+                             </dl>
+                           </div>
+@@ -639,7 +639,7 @@
+                             <button
+                               type="button"
+                               onClick={() => reorder(order)}
+-                              className="btn btn-ghost h-8 px-3 text-[11px]"
++                              className="btn btn-ghost h-8 px-3 text-[13px]"
+                             >
+                               {copy.reorder}
+                             </button>
+@@ -660,7 +660,7 @@
+                   <User className="mt-0.5 h-4 w-4 text-dim" />
+                   <div>
+                     <h2 className="font-display text-[15px]">{copy.editTitle}</h2>
+-                    <p className="mt-1.5 text-[11.5px] leading-[1.9] text-mist">{copy.editLead}</p>
++                    <p className="mt-1.5 text-[13px] leading-[1.9] text-mist">{copy.editLead}</p>
+                   </div>
+                 </div>
+ 
+@@ -675,7 +675,7 @@
+                       autoComplete="name"
+                     />
+                     {profileErrors.name && (
+-                      <span role="alert" className="mt-1.5 block text-[11px] text-signal">
++                      <span role="alert" className="mt-1.5 block text-[13px] text-signal">
+                         {profileErrors.name}
+                       </span>
+                     )}
+@@ -694,7 +694,7 @@
+                       maxLength={15}
+                     />
+                     {profileErrors.phone && (
+-                      <span role="alert" className="mt-1.5 block text-[11px] text-signal">
++                      <span role="alert" className="mt-1.5 block text-[13px] text-signal">
+                         {profileErrors.phone}
+                       </span>
+                     )}
+@@ -708,7 +708,7 @@
+                       readOnly
+                       className="field mt-2 cursor-default opacity-70"
+                     />
+-                    <span className="mt-1.5 flex flex-wrap items-center gap-2 text-[10px] text-dim">
++                    <span className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] text-dim">
+                       <span className="inline-flex items-center gap-1 text-signal">
+                         <Check className="h-3 w-3" />
+                         {copy.emailVerified}
+@@ -728,7 +728,7 @@
+                       maxLength={60}
+                     />
+                     {profileErrors.city && (
+-                      <span role="alert" className="mt-1.5 block text-[11px] text-signal">
++                      <span role="alert" className="mt-1.5 block text-[13px] text-signal">
+                         {profileErrors.city}
+                       </span>
+                     )}
+@@ -746,7 +746,7 @@
+                       autoComplete="postal-code"
+                     />
+                     {profileErrors.postalCode && (
+-                      <span role="alert" className="mt-1.5 block text-[11px] text-signal">
++                      <span role="alert" className="mt-1.5 block text-[13px] text-signal">
+                         {profileErrors.postalCode}
+                       </span>
+                     )}
+@@ -764,7 +764,7 @@
+                       maxLength={400}
+                     />
+                     {profileErrors.address && (
+-                      <span role="alert" className="mt-1.5 block text-[11px] text-signal">
++                      <span role="alert" className="mt-1.5 block text-[13px] text-signal">
+                         {profileErrors.address}
+                       </span>
+                     )}
+@@ -774,7 +774,7 @@
+                 {profileError && (
+                   <p
+                     role="alert"
+-                    className="mt-4 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[11.5px] text-signal"
++                    className="mt-4 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[13px] text-signal"
+                   >
+                     {profileError}
+                   </p>
+@@ -782,7 +782,7 @@
+                 {profileSaved && (
+                   <p
+                     role="status"
+-                    className="mt-4 inline-flex items-center gap-1.5 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[11.5px] text-signal"
++                    className="mt-4 inline-flex items-center gap-1.5 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[13px] text-signal"
+                   >
+                     <Check className="h-3.5 w-3.5" />
+                     {copy.profileSaved}
+@@ -792,7 +792,7 @@
+                 <button
+                   type="submit"
+                   disabled={savingProfile}
+-                  className="btn btn-primary mt-5 h-9 px-4 text-[12px] disabled:opacity-60"
++                  className="btn btn-primary mt-5 h-9 px-4 text-[13px] disabled:opacity-60"
+                 >
+                   {savingProfile ? copy.savingProfile : copy.saveProfile}
+                 </button>
+@@ -803,7 +803,7 @@
+                   <Lock className="mt-0.5 h-4 w-4 text-dim" />
+                   <div>
+                     <h2 className="font-display text-[15px]">{copy.passwordTitle}</h2>
+-                    <p className="mt-1.5 text-[11.5px] leading-[1.9] text-mist">{copy.passwordLead}</p>
++                    <p className="mt-1.5 text-[13px] leading-[1.9] text-mist">{copy.passwordLead}</p>
+                   </div>
+                 </div>
+ 
+@@ -837,7 +837,7 @@
+                 {passwordError && (
+                   <p
+                     role="alert"
+-                    className="mt-4 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[11.5px] text-signal"
++                    className="mt-4 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[13px] text-signal"
+                   >
+                     {passwordError}
+                   </p>
+@@ -845,7 +845,7 @@
+                 {passwordChanged && (
+                   <p
+                     role="status"
+-                    className="mt-4 inline-flex items-center gap-1.5 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[11.5px] text-signal"
++                    className="mt-4 inline-flex items-center gap-1.5 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[13px] text-signal"
+                   >
+                     <Check className="h-3.5 w-3.5" />
+                     {copy.passwordChanged}
+@@ -855,7 +855,7 @@
+                 <button
+                   type="submit"
+                   disabled={changingPassword || !currentPassword || !newPassword}
+-                  className="btn btn-primary mt-5 h-9 px-4 text-[12px] disabled:opacity-60"
++                  className="btn btn-primary mt-5 h-9 px-4 text-[13px] disabled:opacity-60"
+                 >
+                   {changingPassword ? copy.changingPassword : copy.changePassword}
+                 </button>
+@@ -866,11 +866,11 @@
+           {tab === "reviews" && (
+             <div className="mt-6">
+               <h2 className="font-display text-[16px]">{copy.reviewsTitle}</h2>
+-              <p className="mt-1.5 text-[11.5px] text-mist">{copy.reviewsLead}</p>
++              <p className="mt-1.5 text-[13px] text-mist">{copy.reviewsLead}</p>
+ 
+               {reviewsFailed && (
+                 <div className="mt-5 border border-line-soft p-6">
+-                  <p className="text-[12.5px] text-mist">{copy.loadReviewsFailed}</p>
++                  <p className="text-[13px] text-mist">{copy.loadReviewsFailed}</p>
+                   <button
+                     type="button"
+                     onClick={() => void loadReviews()}
+@@ -882,14 +882,14 @@
+               )}
+ 
+               {!reviewsFailed && reviews === null && (
+-                <p className="mt-5 text-[11px] text-dim">{copy.loadingReviews}</p>
++                <p className="mt-5 text-[13px] text-dim">{copy.loadingReviews}</p>
+               )}
+ 
+               {!reviewsFailed && reviews && reviews.length === 0 && (
+                 <div className="mt-5 border border-line-soft bg-ink-soft p-8">
+                   <Star className="h-6 w-6 text-dim" />
+                   <p className="mt-4 text-[14px] text-chalk">{copy.reviewsEmpty}</p>
+-                  <p className="mt-2 max-w-[400px] text-[12px] leading-[1.9] text-mist">
++                  <p className="mt-2 max-w-[400px] text-[13px] leading-[1.9] text-mist">
+                     {copy.reviewsEmptyBody}
+                   </p>
+                   <Link href={path("/collections/all")} className="btn btn-ghost mt-5">
+@@ -913,13 +913,13 @@
+                             />
+                           ))}
+                         </div>
+-                        <span className="border border-line px-2 py-0.5 text-[10px] text-dim">
++                        <span className="border border-line px-2 py-0.5 text-[13px] text-dim">
+                           {copy.reviewStatuses[review.status] ?? review.status}
+                         </span>
+                       </div>
+-                      <h3 className="mt-2.5 text-[13.5px] text-chalk">{review.title}</h3>
+-                      <p className="mt-1.5 text-[12px] leading-[1.9] text-mist">{review.body}</p>
+-                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-dim">
++                      <h3 className="mt-2.5 text-[14px] text-chalk">{review.title}</h3>
++                      <p className="mt-1.5 text-[13px] leading-[1.9] text-mist">{review.body}</p>
++                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[13px] text-dim">
+                         <span>
+                           {review.productName} · {formatDate(review.createdAt, locale)}
+                         </span>
+--- docs/unslop-backups/baseline/components/wishlist-view.tsx	2026-12-19 01:03:23.399664600 +0330
++++ components/wishlist-view.tsx	2026-12-19 01:19:08.400285800 +0330
+@@ -23,7 +23,7 @@
+           {chrome.saved.wishlist}
+         </h1>
+         {items.length > 0 && (
+-          <p className="mt-3 text-[12px] text-dim tabular-nums">
++          <p className="mt-3 text-[13px] text-dim tabular-nums">
+             {toLocaleDigits(items.length, locale)} {chrome.common.products}
+           </p>
+         )}
+@@ -33,7 +33,7 @@
+         <div className="mt-8 border border-line-soft bg-ink-soft p-8">
+           <Heart className="h-6 w-6 text-dim" />
+           <p className="mt-4 text-[14px] text-chalk">{chrome.saved.wishlistEmptyTitle}</p>
+-          <p className="mt-2 max-w-[420px] text-[12px] leading-[1.9] text-mist">
++          <p className="mt-2 max-w-[420px] text-[13px] leading-[1.9] text-mist">
+             {chrome.saved.wishlistEmptyBody}
+           </p>
+           <Link href={path("/collections/all")} className="btn btn-primary mt-5">
+--- docs/unslop-backups/baseline/components/track-view.tsx	2026-12-19 01:03:23.401223100 +0330
++++ components/track-view.tsx	2026-12-19 01:19:08.392151500 +0330
+@@ -135,7 +135,7 @@
+           {error && (
+             <p
+               role="alert"
+-              className="border-s-2 border-signal bg-signal-soft px-3 py-2 text-[11.5px] text-signal"
++              className="border-s-2 border-signal bg-signal-soft px-3 py-2 text-[13px] text-signal"
+             >
+               {error}
+             </p>
+@@ -144,7 +144,7 @@
+           <button
+             type="submit"
+             disabled={pending || !number.trim() || !phone.trim()}
+-            className="btn btn-primary h-11 px-5 text-[12.5px] disabled:opacity-60"
++            className="btn btn-primary h-11 px-5 text-[13px] disabled:opacity-60"
+           >
+             {pending ? copy.submitting : copy.submit}
+             <ArrowRight className="h-4 w-4 rtl-flip" />
+@@ -160,12 +160,12 @@
+               <p dir="ltr" className="mt-2 font-display text-[20px] text-chalk tabular-nums">
+                 {order.number}
+               </p>
+-              <p className="mt-1 text-[11px] text-dim">
++              <p className="mt-1 text-[13px] text-dim">
+                 {copy.placed} {formatDate(order.createdAt, locale)}
+               </p>
+             </div>
+             <span
+-              className={`inline-flex border px-2 py-0.5 text-[10px] ${
++              className={`inline-flex border px-2 py-0.5 text-[13px] ${
+                 statusStyles[order.status] ?? "border-line text-mist"
+               }`}
+             >
+@@ -174,7 +174,7 @@
+           </div>
+ 
+           {order.status === "CANCELLED" ? (
+-            <p className="mt-5 border-t border-line-soft pt-4 text-[12px] text-dim">{copy.cancelled}</p>
++            <p className="mt-5 border-t border-line-soft pt-4 text-[13px] text-dim">{copy.cancelled}</p>
+           ) : (
+             <ol className="mt-6 flex gap-1 border-t border-line-soft pt-5">
+               {STEPS.map((stepName, index) => {
+@@ -182,13 +182,13 @@
+                 return (
+                   <li key={stepName} className="flex flex-1 flex-col items-center gap-1.5 text-center">
+                     <span
+-                      className={`flex h-6 w-6 items-center justify-center rounded-full border text-[10px] ${
++                      className={`flex h-6 w-6 items-center justify-center rounded-full border text-[13px] ${
+                         done ? "border-signal bg-signal-soft text-signal" : "border-line text-dim"
+                       }`}
+                     >
+                       {done ? <Check className="h-3 w-3" /> : toLocaleDigits(index + 1, locale)}
+                     </span>
+-                    <span className={`text-[10px] ${done ? "text-mist" : "text-dim"}`}>
++                    <span className={`text-[13px] ${done ? "text-mist" : "text-dim"}`}>
+                       {copy.timeline[stepName]}
+                     </span>
+                   </li>
+@@ -198,7 +198,7 @@
+           )}
+ 
+           {order.status === "PENDING" && (
+-            <p className="mt-4 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[11.5px] text-signal">
++            <p className="mt-4 border-s-2 border-signal bg-signal-soft px-3 py-2 text-[13px] text-signal">
+               {copy.pendingNote}{" "}
+               <Link href={path("/account")} className="underline underline-offset-4">
+                 {copy.accountLink}
+@@ -208,10 +208,10 @@
+ 
+           <div className="mt-5 grid gap-4 border-t border-line-soft pt-4 sm:grid-cols-2">
+             <div>
+-              <p className="text-[11px] text-dim">{copy.items}</p>
++              <p className="text-[13px] text-dim">{copy.items}</p>
+               <ul className="mt-2 space-y-1.5">
+                 {order.items.map((item, index) => (
+-                  <li key={`${item.name}-${index}`} className="flex justify-between gap-3 text-[11.5px]">
++                  <li key={`${item.name}-${index}`} className="flex justify-between gap-3 text-[13px]">
+                     <span className="text-mist">
+                       {toLocaleDigits(item.qty, locale)} × {item.name}
+                       {item.variant ? ` · ${item.variant}` : ""}
+@@ -223,7 +223,7 @@
+                 ))}
+               </ul>
+             </div>
+-            <dl className="space-y-2 text-[11.5px]">
++            <dl className="space-y-2 text-[13px]">
+               <div className="flex justify-between gap-3">
+                 <dt className="text-dim">{copy.shipping}</dt>
+                 <dd className="text-mist">{account.shippings[order.shippingMethod]}</dd>
+@@ -252,14 +252,14 @@
+                 setPhone("");
+                 setError(null);
+               }}
+-              className="btn btn-ghost h-9 px-4 text-[11.5px]"
++              className="btn btn-ghost h-9 px-4 text-[13px]"
+             >
+               <Truck className="h-4 w-4" />
+               {copy.another}
+             </button>
+             <Link
+               href={path("/account")}
+-              className="text-[11.5px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
++              className="text-[13px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
+             >
+               {copy.accountLink}
+             </Link>
+--- docs/unslop-backups/baseline/components/contact-form.tsx	2026-12-19 01:03:23.401223100 +0330
++++ components/contact-form.tsx	2026-12-19 01:19:08.235214400 +0330
+@@ -152,13 +152,13 @@
+       </label>
+ 
+       {error && (
+-        <p role="alert" className="mt-4 border border-signal/40 bg-signal-soft px-3 py-2 text-[11.5px] leading-relaxed text-signal">
++        <p role="alert" className="mt-4 border border-signal/40 bg-signal-soft px-3 py-2 text-[13px] leading-relaxed text-signal">
+           {error}
+         </p>
+       )}
+ 
+       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+-        <p className="max-w-[260px] text-[10px] leading-relaxed text-dim">{chrome.form.demo}</p>
++        <p className="max-w-[260px] text-[13px] leading-relaxed text-dim">{chrome.form.demo}</p>
+         <button type="submit" disabled={sending} className="btn btn-primary disabled:opacity-60">
+           {sending ? (locale === "fa" ? "در حال ارسال…" : "Sending…") : chrome.form.send}
+           <ArrowRight className="h-4 w-4 rtl-flip" />

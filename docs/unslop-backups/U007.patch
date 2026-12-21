@@ -1,0 +1,834 @@
+--- docs/unslop-backups/baseline/components/collection-view.tsx	2026-12-19 01:03:23.401223100 +0330
++++ components/collection-view.tsx	2026-12-19 01:19:08.217244800 +0330
+@@ -97,7 +97,7 @@
+ 
+   const filterControls = (
+     <>
+-      <label className="flex items-center gap-2 text-[11px] text-mist">
++      <label className="flex items-center gap-2 text-[13px] text-mist">
+         <span>{chrome.filters.price}</span>
+         <select
+           value={band}
+@@ -112,7 +112,7 @@
+         </select>
+       </label>
+ 
+-      <label className="flex items-center gap-2 text-[11px] text-mist">
++      <label className="flex items-center gap-2 text-[13px] text-mist">
+         <span>{chrome.filters.sort}</span>
+         <select
+           value={sort}
+@@ -132,7 +132,7 @@
+         onClick={() => setInStockOnly((value) => !value)}
+         aria-pressed={inStockOnly}
+         data-cursor-label={chrome.cursor.stock}
+-        className="rounded-pill border border-line px-3 py-1.5 text-[11px] text-mist transition-colors hover:border-mist/40 hover:text-chalk aria-pressed:border-signal aria-pressed:text-signal"
++        className="min-h-9 rounded-[8px] border border-line px-3 py-1.5 text-[13px] text-mist transition-colors duration-150 hover:border-dim hover:text-chalk aria-pressed:border-signal aria-pressed:text-signal"
+       >
+         {chrome.filters.inStock}
+       </button>
+@@ -142,7 +142,7 @@
+           type="button"
+           onClick={resetFilters}
+           data-cursor-label={chrome.cursor.reset}
+-          className="text-[11px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
++          className="text-[13px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
+         >
+           {chrome.filters.reset}
+         </button>
+@@ -184,7 +184,7 @@
+           onClick={() => setFiltersOpen(true)}
+           aria-expanded={filtersOpen}
+           data-cursor-label={chrome.cursor.filter}
+-          className="flex h-11 items-center justify-center gap-2 rounded-btn border border-line text-[12px] text-chalk lg:hidden"
++          className="flex h-11 items-center justify-center gap-2 rounded-btn border border-line text-[13px] text-chalk lg:hidden"
+         >
+           {chrome.filters.open}
+           {activeFilters && <span className="h-1.5 w-1.5 rounded-full bg-signal" />}
+@@ -192,7 +192,7 @@
+       </div>
+ 
+       <div className="mt-4 flex items-center justify-between">
+-        <p className="text-[11px] text-dim" aria-live="polite">
++        <p className="text-[13px] text-dim" aria-live="polite">
+           {toLocaleDigits(visible.length, locale)} {chrome.common.products}
+           {query && (
+             <>
+@@ -205,14 +205,14 @@
+           <Link
+             href={path("/finder")}
+             data-cursor-label={chrome.finder.eyebrow}
+-            className="text-[11px] text-dim transition-colors hover:text-chalk"
++            className="text-[13px] text-dim transition-colors hover:text-chalk"
+           >
+             {chrome.finder.eyebrow}
+           </Link>
+           <Link
+             href={path("/guide")}
+             data-cursor-label={chrome.cursor.guide}
+-            className="text-[11px] text-dim transition-colors hover:text-chalk"
++            className="text-[13px] text-dim transition-colors hover:text-chalk"
+           >
+             {chrome.filters.guide}
+           </Link>
+@@ -220,7 +220,7 @@
+       </div>
+ 
+       {visible.length === 0 ? (
+-        <div className="mt-10 rounded-card border border-line-soft bg-surface p-12 text-center shadow-[var(--shadow-card)]">
++        <div className="panel mt-10 p-10 text-center">
+           <p className="font-display text-[20px] text-chalk">{chrome.filters.emptyTitle}</p>
+           <p className="mt-2 text-[13px] text-mist">{chrome.filters.emptyBody}</p>
+           <button
+@@ -251,14 +251,14 @@
+             aria-label={chrome.actions.close}
+             onClick={() => setFiltersOpen(false)}
+             data-cursor-label={chrome.cursor.close}
+-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
++            className="absolute inset-0 bg-black/50"
+           />
+           <aside
+             role="dialog"
+             aria-modal="true"
+             aria-label={chrome.filters.open}
+             data-filter-sheet
+-            className="absolute inset-x-0 bottom-0 rounded-t-[24px] border-t border-line bg-ink-soft px-5 pb-6 pt-4 shadow-[var(--shadow-card-hover)]"
++            className="absolute inset-x-0 bottom-0 rounded-t-[16px] border-t border-line bg-ink-soft px-5 pb-6 pt-4 shadow-[var(--c-elevate)]"
+           >
+             <div className="flex items-center justify-between">
+               <h2 className="font-display text-[15px]">{chrome.filters.open}</h2>
+@@ -266,7 +266,7 @@
+                 type="button"
+                 onClick={() => setFiltersOpen(false)}
+                 data-cursor-label={chrome.cursor.close}
+-                className="flex h-10 w-10 items-center justify-center rounded-pill text-mist hover:bg-surface hover:text-chalk"
++                className="flex h-10 w-10 items-center justify-center rounded-[8px] text-mist hover:bg-surface hover:text-chalk"
+                 aria-label={chrome.actions.close}
+               >
+                 <Close className="h-4 w-4" />
+--- docs/unslop-backups/baseline/components/search-overlay.tsx	2026-12-19 01:03:23.388809000 +0330
++++ components/search-overlay.tsx	2026-12-19 01:19:08.347310100 +0330
+@@ -59,10 +59,9 @@
+         aria-label={chrome.search.close}
+         onClick={onClose}
+         data-cursor-label={chrome.cursor.close}
+-        className="absolute inset-0 bg-black/60 backdrop-blur-md"
++        className="absolute inset-0 bg-black/50"
+       />
+       <div className="fade-in relative border-b border-line bg-ink">
+-        <div className="rgb-line absolute inset-x-0 bottom-0" />
+         <div className="shell py-5 md:py-7">
+           <div className="flex items-center gap-4 border-b border-line pb-4">
+             <Search className="h-5 w-5 shrink-0 text-dim" />
+@@ -78,7 +77,7 @@
+               type="button"
+               onClick={onClose}
+               data-cursor-label={chrome.cursor.close}
+-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-line text-mist transition-colors hover:text-chalk"
++              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-line text-mist transition-colors duration-150 hover:bg-surface hover:text-chalk"
+               aria-label={chrome.search.close}
+             >
+               <Close className="h-4 w-4" />
+@@ -100,24 +99,24 @@
+                         href={path(`/product/${product.slug}`)}
+                         onClick={onClose}
+                         data-cursor-label={chrome.cursor.product}
+-                        className="group flex items-center gap-4 border-b border-line-soft py-3 transition-colors hover:bg-surface/60"
++                        className="group flex items-center gap-4 border-b border-line-soft py-3 transition-colors duration-150 hover:bg-surface"
+                       >
+-                        <span className="relative h-14 w-14 shrink-0 overflow-hidden bg-surface">
++                        <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[8px] bg-surface-2">
+                           <Image
+                             src={product.images[0]}
+                             alt={product.name}
+                             fill
+                             sizes="56px"
+-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
++                            className="object-cover"
+                           />
+                         </span>
+                         <span className="min-w-0 flex-1">
+                           <span dir="auto" className="block text-[14px] text-chalk">{product.name}</span>
+-                          <span className="block truncate text-[12px] text-dim">
++                          <span className="block truncate text-[13px] text-dim">
+                             {product.kind} · {product.tagline}
+                           </span>
+                         </span>
+-                        <span className="shrink-0 text-[12px] text-mist tabular-nums">
++                        <span className="shrink-0 text-[13px] text-mist tabular-nums">
+                           {formatPrice(product.price, locale)}
+                         </span>
+                       </Link>
+@@ -130,7 +129,7 @@
+                   href={`${path("/collections/all")}?q=${encodeURIComponent(query.trim())}`}
+                   onClick={onClose}
+                   data-cursor-label={chrome.cursor.seeAll}
+-                  className="link-quiet mt-5 inline-block text-[12px]"
++                  className="link-quiet mt-5 inline-block text-[13px]"
+                 >
+                   {chrome.search.seeAll}
+                 </Link>
+@@ -152,7 +151,7 @@
+                   </button>
+                 ))}
+               </div>
+-              <p className="mt-6 text-[12px] leading-relaxed text-dim">{chrome.search.note}</p>
++              <p className="mt-6 text-[13px] leading-relaxed text-dim">{chrome.search.note}</p>
+             </div>
+           </div>
+         </div>
+--- docs/unslop-backups/baseline/components/cart-drawer.tsx	2026-12-19 01:03:23.388809000 +0330
++++ components/cart-drawer.tsx	2026-12-19 01:19:08.637014200 +0330
+@@ -111,7 +111,7 @@
+         tabIndex={isOpen ? 0 : -1}
+         aria-label={chrome.actions.close}
+         onClick={closeCart}
+-        className={`absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${
++        className={`absolute inset-0 bg-black/50 transition-opacity duration-200 ${
+           isOpen ? "opacity-100" : "opacity-0"
+         }`}
+       />
+@@ -120,21 +120,21 @@
+         role="dialog"
+         aria-modal="true"
+         aria-label={chrome.cart.title}
+-        className={`absolute top-0 end-0 flex h-full w-full max-w-[440px] flex-col border-s border-line bg-ink-soft shadow-[var(--shadow-card-hover)] transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] sm:rounded-l-[24px] sm:rtl:rounded-r-[24px] ${
++        className={`absolute top-0 end-0 flex h-full w-full max-w-[440px] flex-col border-s border-line bg-ink-soft shadow-[var(--c-elevate)] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] sm:rounded-s-[16px] ${
+           isOpen ? "translate-x-0" : "ltr:translate-x-full rtl:-translate-x-full"
+         }`}
+       >
+         <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+           <div className="flex items-baseline gap-3">
+-            <h2 className="font-display text-[15px] tracking-wide">{chrome.cart.title}</h2>
+-            <span className="text-[11px] text-dim">
++            <h2 className="font-display text-[16px]">{chrome.cart.title}</h2>
++            <span className="text-[13px] text-dim">
+               {count} {chrome.cart.items}
+             </span>
+           </div>
+           <button
+             type="button"
+             onClick={closeCart}
+-            className="flex h-10 w-10 items-center justify-center rounded-pill text-mist transition-colors hover:bg-surface hover:text-chalk"
++            className="flex h-10 w-10 items-center justify-center rounded-[8px] text-mist transition-colors duration-150 hover:bg-surface hover:text-chalk"
+             aria-label={chrome.actions.close}
+           >
+             <Close className="h-4 w-4" />
+@@ -146,7 +146,7 @@
+         </p>
+ 
+         <div className="border-b border-line-soft px-5 py-3">
+-          <div className="flex items-center gap-2 text-[11px] text-mist">
++          <div className="flex items-center gap-2 text-[13px] text-mist">
+             <Truck className="h-4 w-4 text-signal" />
+             {remaining > 0 ? (
+               <span>
+@@ -156,9 +156,9 @@
+               <span>{chrome.cart.freeShipUnlocked}</span>
+             )}
+           </div>
+-          <div className="mt-2 h-[3px] w-full overflow-hidden rounded-pill bg-line">
++          <div className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-line">
+             <div
+-              className="h-full rounded-pill bg-gradient-to-r from-rgb-2 via-rgb-3 to-rgb-4 transition-[width] duration-500"
++              className="h-full rounded-full bg-signal transition-[width] duration-300"
+               style={{ width: `${progress}%` }}
+             />
+           </div>
+@@ -189,7 +189,7 @@
+                       onClick={closeCart}
+                       data-cursor="link"
+                       data-cursor-label={chrome.cursor.product}
+-                      className="zoomable relative h-[88px] w-[72px] shrink-0 overflow-hidden rounded-input bg-surface"
++                      className="relative h-[88px] w-[72px] shrink-0 overflow-hidden rounded-[8px] bg-surface-2"
+                     >
+                       <Image src={image} alt={name} fill sizes="72px" className="object-cover" />
+                     </Link>
+@@ -207,7 +207,7 @@
+                             {name}
+                           </Link>
+                           {line.variant && (
+-                            <p className="mt-0.5 text-[11px] text-dim">{line.variant}</p>
++                            <p className="mt-0.5 text-[13px] text-dim">{line.variant}</p>
+                           )}
+                         </div>
+                         <button
+@@ -215,26 +215,26 @@
+                           onClick={() => remove(line)}
+                           data-cursor="cta"
+                           data-cursor-label={`${chrome.cursor.remove} · ${name}`}
+-                          className="rounded-pill px-2 py-1 text-[10px] tracking-[0.12em] text-dim uppercase transition-colors hover:text-chalk"
++                          className="rounded-[6px] px-2 py-1 text-[13px] text-dim transition-colors duration-150 hover:text-chalk"
+                         >
+                           {chrome.cart.remove}
+                         </button>
+                       </div>
+                       <div className="mt-auto flex items-center justify-between pt-3">
+-                        <div className="flex items-center rounded-pill border border-line">
++                        <div className="flex items-center rounded-[8px] border border-line">
+                           <button
+                             type="button"
+                             onClick={() => setQty(id, line.qty - 1)}
+-                            className="flex h-9 w-9 items-center justify-center rounded-pill text-mist transition-colors hover:text-chalk"
++                            className="flex h-9 w-9 items-center justify-center rounded-[8px] text-mist transition-colors duration-150 hover:text-chalk"
+                             aria-label={`${chrome.cart.remove} ${name}`}
+                           >
+                             <Minus className="h-3.5 w-3.5" />
+                           </button>
+-                          <span className="w-6 text-center text-[11px] tabular-nums">{line.qty}</span>
++                          <span className="w-6 text-center text-[13px] tabular-nums">{line.qty}</span>
+                           <button
+                             type="button"
+                             onClick={() => setQty(id, line.qty + 1)}
+-                            className="flex h-9 w-9 items-center justify-center rounded-pill text-mist transition-colors hover:text-chalk"
++                            className="flex h-9 w-9 items-center justify-center rounded-[8px] text-mist transition-colors duration-150 hover:text-chalk"
+                             aria-label={`+ ${name}`}
+                           >
+                             <Plus className="h-3.5 w-3.5" />
+@@ -255,7 +255,7 @@
+         {undoLine && (
+           <div
+             role="status"
+-            className="flex items-center justify-between gap-3 border-t border-line-soft bg-signal-soft px-5 py-2.5 text-[11.5px] text-chalk"
++            className="flex items-center justify-between gap-3 border-t border-line-soft bg-signal-soft px-5 py-2.5 text-[13px] text-chalk"
+           >
+             <span className="truncate">{chrome.cart.removed}</span>
+             <button
+@@ -268,8 +268,8 @@
+           </div>
+         )}
+ 
+-        <footer className="border-t border-line bg-surface/40 px-5 py-5">
+-          <div className="space-y-2 text-[12px]">
++        <footer className="border-t border-line bg-surface px-5 py-5">
++          <div className="space-y-2 text-[13px]">
+             <div className="flex justify-between text-mist">
+               <span>{chrome.cart.subtotal}</span>
+               <span className="tabular-nums">{formatPrice(subtotal, locale)}</span>
+@@ -298,7 +298,7 @@
+           >
+             {chrome.cart.continue}
+           </Link>
+-          <p className="mt-3 text-center text-[10px] text-dim">{chrome.cart.note}</p>
++          <p className="mt-3 text-center text-[13px] text-dim">{chrome.cart.note}</p>
+         </footer>
+       </aside>
+     </div>
+--- docs/unslop-backups/baseline/components/compare-view.tsx	2026-12-19 01:03:23.401223100 +0330
++++ components/compare-view.tsx	2026-12-19 01:19:08.229288300 +0330
+@@ -28,10 +28,10 @@
+             {chrome.saved.compare}
+           </h1>
+         </div>
+-        <div className="mt-8 border border-line-soft bg-ink-soft p-8">
++        <div className="panel mt-8 bg-ink-soft p-8">
+           <Compare className="h-6 w-6 text-dim" />
+           <p className="mt-4 text-[14px] text-chalk">{chrome.saved.compareEmptyTitle}</p>
+-          <p className="mt-2 max-w-[440px] text-[12px] leading-[1.9] text-mist">
++          <p className="mt-2 max-w-[440px] text-[14px] leading-[1.9] text-mist">
+             {chrome.saved.compareEmptyBody}
+           </p>
+           <Link href={path("/collections/all")} className="btn btn-primary mt-5">
+@@ -80,31 +80,31 @@
+           <h1 className="mt-3 font-display text-[clamp(1.8rem,4vw,2.6rem)] leading-tight">
+             {chrome.saved.compare}
+           </h1>
+-          <p className="mt-3 text-[12px] text-dim tabular-nums">
++          <p className="mt-3 text-[13px] text-dim tabular-nums">
+             {toLocaleDigits(items.length, locale)} {chrome.common.products}
+           </p>
+         </div>
+         <button
+           type="button"
+           onClick={clearCompare}
+-          className="text-[11px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
++          className="text-[13px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
+         >
+           {chrome.saved.compareClear}
+         </button>
+       </div>
+ 
+-      <div className="mt-8 overflow-x-auto border border-line-soft bg-ink-soft">
+-        <table className="w-full min-w-[680px] border-collapse text-start text-[12px]">
++      <div className="mt-8 overflow-x-auto rounded-[14px] border border-line-soft bg-ink-soft">
++        <table className="w-full min-w-[680px] border-collapse text-start text-[13px]">
+           <thead>
+             <tr className="border-b border-line">
+-              <th className="w-[130px] p-4 text-start align-bottom text-[10px] font-normal tracking-[0.08em] text-dim uppercase">
++              <th className="w-[130px] p-4 text-start align-bottom text-[13px] font-normal text-dim">
+                 {chrome.saved.compareProduct}
+               </th>
+               {items.map((product) => (
+                 <th key={product.slug} className="min-w-[180px] p-4 text-start align-top font-normal">
+                   <div className="relative w-[160px] max-w-full">
+                     <Link href={path(`/product/${product.slug}`)} className="block">
+-                      <span className="relative block aspect-square w-full overflow-hidden bg-surface-2">
++                      <span className="relative block aspect-square w-full overflow-hidden rounded-[8px] bg-surface-2">
+                         <Image
+                           src={product.images[0]}
+                           alt={product.name}
+@@ -119,7 +119,7 @@
+                       onClick={() => removeCompare(product.slug)}
+                       aria-label={chrome.saved.compareRemoveCol}
+                       title={chrome.saved.compareRemoveCol}
+-                      className="absolute top-1.5 end-1.5 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-line bg-ink/90 text-mist backdrop-blur transition-colors hover:text-chalk"
++                      className="absolute top-1.5 end-1.5 z-10 flex h-8 w-8 items-center justify-center rounded-[6px] border border-line bg-ink/90 text-mist transition-colors duration-150 hover:text-chalk"
+                     >
+                       <Close className="h-3.5 w-3.5" />
+                     </button>
+@@ -127,18 +127,18 @@
+                   <Link
+                     href={path(`/product/${product.slug}`)}
+                     dir="auto"
+-                    className="mt-3 block font-display text-[14px] leading-snug text-chalk"
++                    className="mt-3 block font-display text-[15px] leading-snug text-chalk"
+                   >
+                     {product.name}
+                   </Link>
+-                  <span className="mt-1 block text-[10.5px] text-dim">{product.kind}</span>
++                  <span className="mt-1 block text-[13px] text-dim">{product.kind}</span>
+                 </th>
+               ))}
+             </tr>
+           </thead>
+           <tbody>
+             <tr className="border-b border-line-soft">
+-              <th scope="row" className="p-4 text-start align-top text-[11px] font-normal text-dim">
++              <th scope="row" className="p-4 text-start align-top text-[13px] font-normal text-dim">
+                 {chrome.saved.comparePrice}
+               </th>
+               {items.map((product) => (
+@@ -147,7 +147,7 @@
+                     {formatPrice(product.price, locale)}
+                   </span>
+                   {product.compareAt !== undefined && product.compareAt > product.price && (
+-                    <span className="mt-1 block text-[10.5px] text-dim line-through tabular-nums">
++                    <span className="mt-1 block text-[13px] text-dim line-through tabular-nums">
+                       {formatPrice(product.compareAt, locale)}
+                     </span>
+                   )}
+@@ -156,7 +156,7 @@
+             </tr>
+ 
+             <tr className="border-b border-line-soft">
+-              <th scope="row" className="p-4 text-start align-top text-[11px] font-normal text-dim">
++              <th scope="row" className="p-4 text-start align-top text-[13px] font-normal text-dim">
+                 {chrome.saved.compareRating}
+               </th>
+               {items.map((product) => (
+@@ -167,7 +167,7 @@
+             </tr>
+ 
+             <tr className="border-b border-line-soft">
+-              <th scope="row" className="p-4 text-start align-top text-[11px] font-normal text-dim">
++              <th scope="row" className="p-4 text-start align-top text-[13px] font-normal text-dim">
+                 {chrome.saved.compareStock}
+               </th>
+               {items.map((product) => (
+@@ -182,7 +182,7 @@
+             </tr>
+ 
+             <tr className="border-b border-line-soft">
+-              <th scope="row" className="p-4 text-start align-top text-[11px] font-normal text-dim">
++              <th scope="row" className="p-4 text-start align-top text-[13px] font-normal text-dim">
+                 {chrome.saved.compareCategory}
+               </th>
+               {items.map((product) => (
+@@ -193,14 +193,14 @@
+             </tr>
+ 
+             <tr className="border-b border-line-soft">
+-              <th scope="row" className="p-4 text-start align-top text-[11px] font-normal text-dim">
++              <th scope="row" className="p-4 text-start align-top text-[13px] font-normal text-dim">
+                 {chrome.saved.compareHighlights}
+               </th>
+               {items.map((product) => (
+                 <td key={product.slug} className="p-4 align-top">
+                   <ul className="space-y-1.5">
+                     {product.highlights.slice(0, 4).map((highlight) => (
+-                      <li key={highlight} className="flex items-start gap-2 text-[11.5px] leading-relaxed text-mist">
++                      <li key={highlight} className="flex items-start gap-2 text-[13px] leading-relaxed text-mist">
+                         <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-signal" />
+                         {highlight}
+                       </li>
+@@ -221,7 +221,7 @@
+             ))}
+ 
+             <tr>
+-              <th scope="row" className="p-4 align-top text-[11px] font-normal text-dim">
++              <th scope="row" className="p-4 align-top text-[13px] font-normal text-dim">
+                 {chrome.saved.compareAddBag}
+               </th>
+               {items.map((product) => (
+@@ -230,7 +230,7 @@
+                     type="button"
+                     onClick={() => addToCart(product)}
+                     disabled={product.stock <= 0}
+-                    className="btn btn-primary h-9 px-4 text-[11.5px] disabled:cursor-not-allowed disabled:opacity-40"
++                    className="btn btn-primary h-10 px-4 text-[13px]"
+                   >
+                     {product.stock > 0 ? chrome.saved.compareAddBag : chrome.card.soldOut}
+                   </button>
+@@ -257,22 +257,22 @@
+ }) {
+   return (
+     <>
+-      <tr className="border-y border-line bg-surface/50">
++      <tr className="border-y border-line bg-surface">
+         <th
+           colSpan={items.length + 1}
+           scope="colgroup"
+-          className="px-4 py-2.5 text-start text-[10.5px] font-normal tracking-[0.08em] text-mist uppercase"
++          className="px-4 py-2.5 text-start text-[13px] font-medium text-chalk"
+         >
+           {groupName}
+         </th>
+       </tr>
+       {labels.map((label) => (
+         <tr key={`${groupName}-${label}`} className="border-b border-line-soft last:border-0">
+-          <th scope="row" className="p-4 text-start align-top text-[11px] font-normal text-dim">
++          <th scope="row" className="p-4 text-start align-top text-[13px] font-normal text-dim">
+             {label}
+           </th>
+           {items.map((product) => (
+-            <td key={product.slug} className="p-4 align-top text-[11.5px] text-mist">
++            <td key={product.slug} className="p-4 align-top text-[13px] text-mist">
+               {specValue(product, groupName, label)}
+             </td>
+           ))}
+--- docs/unslop-backups/baseline/components/compare-bar.tsx	2026-12-19 01:03:23.404543400 +0330
++++ components/compare-bar.tsx	2026-12-19 01:19:08.219511500 +0330
+@@ -23,11 +23,11 @@
+   if (items.length === 0) return null;
+ 
+   return (
+-    <div className="compare-bar fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2 border border-line bg-ink-soft/95 p-2.5 shadow-[var(--c-elevate)] backdrop-blur-xl">
++    <div className="compare-bar fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2 rounded-[12px] border border-line bg-ink-soft/95 p-2.5 shadow-[var(--c-elevate)] backdrop-blur-sm">
+       <div className="flex items-center gap-3">
+         <div className="hidden items-center gap-1.5 sm:flex">
+           {items.map((item) => (
+-            <span key={item.slug} className="relative h-10 w-10 shrink-0 overflow-hidden border border-line bg-surface">
++            <span key={item.slug} className="relative h-10 w-10 shrink-0 overflow-hidden rounded-[6px] border border-line bg-surface">
+               <Image src={item.images[0]} alt={item.name} fill sizes="40px" className="object-cover" />
+               <button
+                 type="button"
+@@ -40,18 +40,18 @@
+             </span>
+           ))}
+         </div>
+-        <p className="min-w-0 flex-1 text-[11.5px] leading-snug text-mist">
++        <p className="min-w-0 flex-1 text-[13px] leading-snug text-mist">
+           {toLocaleDigits(items.length, locale)} {chrome.saved.compare}
+           <span className="hidden text-dim sm:inline"> · {chrome.saved.compareLimit}</span>
+         </p>
+         <button
+           type="button"
+           onClick={clearCompare}
+-          className="shrink-0 text-[11px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
++          className="shrink-0 text-[13px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
+         >
+           {chrome.saved.compareClear}
+         </button>
+-        <Link href={path("/compare")} className="btn btn-primary h-9 shrink-0 px-4 text-[11.5px]">
++        <Link href={path("/compare")} className="btn btn-primary h-10 shrink-0 px-4 text-[13px]">
+           <Compare className="h-4 w-4" />
+           {chrome.saved.compareOpen}
+         </Link>
+--- docs/unslop-backups/baseline/components/gear-finder.tsx	2026-12-19 01:03:23.388809000 +0330
++++ components/gear-finder.tsx	2026-12-19 01:19:08.257118400 +0330
+@@ -127,7 +127,7 @@
+       {!done && (
+         <div className="mt-8 max-w-[720px]">
+           <div className="flex items-center gap-3">
+-            <span className="text-[11px] text-dim tabular-nums">
++            <span className="text-[13px] text-dim tabular-nums">
+               {copy.step} {toLocaleDigits(step + 1, locale)} {copy.of} {toLocaleDigits(3, locale)}
+             </span>
+             <span className="flex flex-1 gap-1.5">
+@@ -153,10 +153,10 @@
+                   type="button"
+                   onClick={() => choose(option.value)}
+                   aria-pressed={active}
+-                  className={`flex items-center justify-between gap-3 border px-4 py-4 text-start text-[13px] transition-colors ${
++                  className={`flex min-h-12 items-center justify-between gap-3 rounded-[10px] border px-4 py-3.5 text-start text-[14px] transition-colors duration-150 ${
+                     active
+                       ? "border-chalk bg-surface text-chalk"
+-                      : "border-line text-mist hover:border-mist/40 hover:text-chalk"
++                      : "border-line text-mist hover:border-dim hover:text-chalk"
+                   }`}
+                 >
+                   {option.label}
+@@ -170,7 +170,7 @@
+             <button
+               type="button"
+               onClick={() => setStep(step - 1)}
+-              className="mt-6 text-[11.5px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
++              className="mt-6 text-[13px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
+             >
+               {copy.back}
+             </button>
+@@ -183,19 +183,19 @@
+           <div className="flex flex-wrap items-end justify-between gap-4">
+             <div>
+               <h2 className="font-display text-[clamp(1.4rem,2.8vw,1.9rem)]">{copy.resultTitle}</h2>
+-              <p className="mt-2 text-[12.5px] text-mist">{copy.resultLead}</p>
++              <p className="mt-2 text-[13px] text-mist">{copy.resultLead}</p>
+             </div>
+             <button
+               type="button"
+               onClick={restart}
+-              className="text-[11.5px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
++              className="text-[13px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
+             >
+               {copy.tryAgain}
+             </button>
+           </div>
+ 
+           {results.length === 0 ? (
+-            <div className="mt-6 border border-line-soft bg-ink-soft p-8">
++            <div className="panel mt-6 bg-ink-soft p-8">
+               <Compass className="h-6 w-6 text-dim" />
+               <p className="mt-4 text-[13px] text-mist">{copy.none}</p>
+               <button type="button" onClick={restart} className="btn btn-ghost mt-5">
+@@ -207,17 +207,17 @@
+               {results.map(({ product, budgetOk, priorityHits }, index) => (
+                 <article
+                   key={product.slug}
+-                  className={`flex flex-col border bg-surface p-4 ${
+-                    index === 0 ? "border-signal/50" : "border-line-soft"
++                  className={`flex flex-col rounded-[14px] border bg-surface p-4 ${
++                    index === 0 ? "border-signal" : "border-line-soft"
+                   }`}
+                 >
+                   <div className="flex items-center justify-between gap-2">
+                     {index === 0 ? (
+-                      <span className="border border-signal/40 bg-signal-soft px-2 py-0.5 text-[10px] text-signal">
++                      <span className="border border-signal/40 bg-signal-soft px-2 py-0.5 text-[13px] text-signal">
+                         {copy.best}
+                       </span>
+                     ) : (
+-                      <span className="text-[10px] text-dim tabular-nums">
++                      <span className="text-[13px] text-dim tabular-nums">
+                         {toLocaleDigits(index + 1, locale)}
+                       </span>
+                     )}
+@@ -225,7 +225,7 @@
+                   </div>
+ 
+                   <Link href={path(`/product/${product.slug}`)} className="mt-3 block">
+-                    <span className="relative block aspect-[4/3] overflow-hidden bg-surface-2">
++                    <span className="relative block aspect-[4/3] overflow-hidden rounded-[10px] bg-surface-2">
+                       <Image
+                         src={product.images[0]}
+                         alt={product.name}
+@@ -238,21 +238,21 @@
+                       {product.name}
+                     </span>
+                   </Link>
+-                  <p className="mt-1 text-[11px] text-dim">{product.kind}</p>
++                  <p className="mt-1 text-[13px] text-dim">{product.kind}</p>
+ 
+                   <div className="mt-3 flex flex-wrap gap-1.5">
+-                    <span className="inline-flex items-center gap-1 border border-line px-2 py-0.5 text-[10px] text-mist">
++                    <span className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2 py-0.5 text-[13px] text-mist">
+                       <Check className="h-3 w-3 text-signal" />
+                       {copy.reasonCategory}
+                     </span>
+                     {budgetOk && (
+-                      <span className="inline-flex items-center gap-1 border border-line px-2 py-0.5 text-[10px] text-mist">
++                      <span className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2 py-0.5 text-[13px] text-mist">
+                         <Check className="h-3 w-3 text-signal" />
+                         {copy.reasonBudget}
+                       </span>
+                     )}
+                     {priorityHits > 0 && (
+-                      <span className="inline-flex items-center gap-1 border border-line px-2 py-0.5 text-[10px] text-mist">
++                      <span className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2 py-0.5 text-[13px] text-mist">
+                         <Check className="h-3 w-3 text-signal" />
+                         {copy.reasonPriority}
+                       </span>
+@@ -277,11 +277,11 @@
+                           stock: product.stock,
+                         })
+                       }
+-                      className="btn btn-primary h-9 flex-1 px-3 text-[11.5px] disabled:cursor-not-allowed disabled:opacity-40"
++                      className="btn btn-primary h-10 flex-1 px-3 text-[13px]"
+                     >
+                       {product.stock > 0 ? copy.add : chrome.card.soldOut}
+                     </button>
+-                    <Link href={path(`/product/${product.slug}`)} className="btn btn-ghost h-9 px-3 text-[11.5px]">
++                    <Link href={path(`/product/${product.slug}`)} className="btn btn-ghost h-10 px-3 text-[13px]">
+                       {copy.view}
+                     </Link>
+                   </div>
+--- docs/unslop-backups/baseline/app/[locale]/cart/cart-client.tsx	2026-12-19 01:03:23.318505400 +0330
++++ app/[locale]/cart/cart-client.tsx	2026-12-19 01:17:53.605915500 +0330
+@@ -71,9 +71,9 @@
+                     />
+                   </div>
+                   <div className="p-4">
+-                    <p className="text-[10px] text-dim">{product.kind}</p>
++                    <p className="text-[13px] text-dim">{product.kind}</p>
+                     <p className="mt-1.5 text-[14px] text-chalk">{product.name}</p>
+-                    <p className="mt-1 text-[12px] text-mist tabular-nums">
++                    <p className="mt-1 text-[13px] text-mist tabular-nums">
+                       {formatPrice(product.price, locale)}
+                     </p>
+                   </div>
+@@ -91,7 +91,7 @@
+                         stock: product.stock,
+                       })
+                     }
+-                    className="w-full border border-line py-2 text-[11px] text-mist transition-colors hover:border-mist/40 hover:text-chalk"
++                    className="min-h-10 w-full rounded-[8px] border border-line py-2 text-[13px] text-mist transition-colors duration-150 hover:border-dim hover:text-chalk"
+                   >
+                     {chrome.card.add}
+                   </button>
+@@ -116,7 +116,7 @@
+         <button
+           type="button"
+           onClick={clear}
+-          className="text-[11px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
++          className="text-[13px] text-dim underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
+         >
+           {chrome.cartPage.clear}
+         </button>
+@@ -134,7 +134,7 @@
+                 <div key={id} className="flex gap-4 border-b border-line-soft py-5 sm:gap-6">
+                   <Link
+                     href={path(`/product/${line.slug}`)}
+-                    className="relative h-[118px] w-[96px] shrink-0 overflow-hidden bg-surface"
++                    className="relative h-[118px] w-[96px] shrink-0 overflow-hidden rounded-[8px] bg-surface-2"
+                   >
+                     <Image src={image} alt={name} fill sizes="96px" className="object-cover" />
+                   </Link>
+@@ -148,10 +148,10 @@
+                         >
+                           {name}
+                         </Link>
+-                        <p className="mt-1 text-[11px] text-dim">
++                        <p className="mt-1 text-[13px] text-dim">
+                           {line.variant ?? chrome.cartPage.standard}
+                         </p>
+-                        <p className="mt-2 text-[11px] text-dim">
++                        <p className="mt-2 text-[13px] text-dim">
+                           {chrome.cartPage.ships} · {chrome.cartPage.returns}
+                         </p>
+                       </div>
+@@ -170,7 +170,7 @@
+                         >
+                           <Minus className="h-3.5 w-3.5" />
+                         </button>
+-                        <span className="w-7 text-center text-[12px] tabular-nums">
++                        <span className="w-7 text-center text-[13px] tabular-nums">
+                           {toLocaleDigits(line.qty, locale)}
+                         </span>
+                         <button
+@@ -185,7 +185,7 @@
+                       <button
+                         type="button"
+                         onClick={() => removeLine(id)}
+-                        className="text-[10px] text-dim transition-colors hover:text-chalk"
++                        className="text-[13px] text-dim transition-colors hover:text-chalk"
+                       >
+                         {chrome.cart.remove}
+                       </button>
+@@ -200,9 +200,9 @@
+             <p className="eyebrow">{chrome.cartPage.complete}</p>
+             <div className="mt-4 grid gap-4 sm:grid-cols-3">
+               {recommendations.map((product) => (
+-                <div key={product.slug} className="spotlight lift border border-line-soft p-4">
++                <div key={product.slug} className="rounded-[12px] border border-line-soft bg-surface p-4">
+                   <Link href={path(`/product/${product.slug}`)} className="block">
+-                    <div className="zoomable relative aspect-[4/3] overflow-hidden bg-surface">
++                    <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-surface-2">
+                       <Image
+                         src={product.images[0]}
+                         alt={product.name}
+@@ -212,9 +212,9 @@
+                       />
+                     </div>
+                     <p className="mt-3 text-[13px] text-chalk">{product.name}</p>
+-                    <p className="text-[11px] text-dim">{product.kind}</p>
++                    <p className="text-[13px] text-dim">{product.kind}</p>
+                     <div className="mt-1.5 flex items-center justify-between">
+-                      <span className="text-[12px] text-mist tabular-nums">
++                      <span className="text-[13px] text-mist tabular-nums">
+                         {formatPrice(product.price, locale)}
+                       </span>
+                       <Rating value={product.rating} />
+@@ -232,7 +232,7 @@
+                         stock: product.stock,
+                       })
+                     }
+-                    className="mt-3 w-full border border-line py-2 text-[11px] text-mist transition-colors hover:border-mist/40 hover:text-chalk"
++                    className="mt-3 min-h-10 w-full rounded-[8px] border border-line py-2 text-[13px] text-mist transition-colors duration-150 hover:border-dim hover:text-chalk"
+                   >
+                     {chrome.card.add}
+                   </button>
+@@ -242,11 +242,11 @@
+           </div>
+         </div>
+ 
+-        <aside className="lg:sticky lg:top-[104px] lg:self-start">
+-          <div className="border border-line bg-ink-soft p-6">
+-            <h2 className="font-display text-[15px]">{chrome.cartPage.summary}</h2>
++        <aside className="lg:sticky lg:top-20 lg:self-start">
++          <div className="panel bg-ink-soft p-6">
++            <h2 className="font-display text-[17px]">{chrome.cartPage.summary}</h2>
+ 
+-            <div className="mt-5 space-y-3 text-[12.5px]">
++            <div className="mt-5 space-y-3 text-[13px]">
+               <div className="flex justify-between text-mist">
+                 <span>{chrome.cart.subtotal}</span>
+                 <span className="tabular-nums">{formatPrice(subtotal, locale)}</span>
+@@ -257,7 +257,7 @@
+                   {shipping === 0 ? chrome.cart.free : formatPrice(settings.shippingFee, locale)}
+                 </span>
+               </div>
+-              <p className="flex items-start gap-2 pt-1 text-[11px] leading-relaxed text-dim">
++              <p className="flex items-start gap-2 pt-1 text-[13px] leading-relaxed text-dim">
+                 <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                 {remaining > 0 ? (
+                   <>
+@@ -272,7 +272,7 @@
+                 <span>{chrome.cart.total}</span>
+                 <span className="tabular-nums">{formatPrice(total, locale)}</span>
+               </div>
+-              <p className="text-[10px] text-dim">{chrome.cartPage.vat}</p>
++              <p className="text-[13px] text-dim">{chrome.cartPage.vat}</p>
+             </div>
+ 
+             <Link href={path("/checkout")} className="btn btn-primary mt-6 w-full">
+@@ -280,27 +280,27 @@
+               <ArrowRight className="h-4 w-4 rtl-flip" />
+             </Link>
+ 
+-            <p className="mt-3 text-center text-[10px] leading-relaxed text-dim">
++            <p className="mt-3 text-center text-[13px] leading-relaxed text-dim">
+               {chrome.cartPage.demo}
+             </p>
+ 
+             <ul className="mt-6 space-y-2.5 border-t border-line-soft pt-5">
+               {[chrome.promises.returns, chrome.pdp.warrantyShort, chrome.trust.authentic].map(
+                 (item) => (
+-                  <li key={item} className="flex items-center gap-2 text-[11px] text-mist">
++                  <li key={item} className="flex items-center gap-2 text-[13px] text-mist">
+                     <Check className="h-3.5 w-3.5 text-signal" />
+                     {item}
+                   </li>
+                 ),
+               )}
+-              <li className="flex items-center gap-2 text-[11px] text-mist">
++              <li className="flex items-center gap-2 text-[13px] text-mist">
+                 <Shield className="h-3.5 w-3.5 text-signal" />
+                 {chrome.trust.secure}
+               </li>
+             </ul>
+           </div>
+ 
+-          <p className="mt-4 text-[11px] leading-relaxed text-dim">
++          <p className="mt-4 text-[13px] leading-relaxed text-dim">
+             {chrome.cartPage.questions}{" "}
+             <Link
+               href={path("/contact")}

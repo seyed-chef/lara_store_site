@@ -1,0 +1,901 @@
+--- docs/unslop-backups/baseline/components/product-card.tsx	2026-12-19 01:03:23.388809000 +0330
++++ components/product-card.tsx	2026-12-19 01:23:08.761916200 +0330
+@@ -3,7 +3,7 @@
+ import Image from "next/image";
+ import Link from "next/link";
+ import { useEffect, useRef, useState } from "react";
+-import { ArrowUpRight, Check, Compare, Heart, Star } from "@/components/icons";
++import { Check, Compare, Heart, Star } from "@/components/icons";
+ import { useCart } from "@/components/cart-provider";
+ import { useSaved } from "@/components/saved-provider";
+ import { useShop } from "@/components/shop-provider";
+@@ -26,19 +26,20 @@
+   return (
+     <span className={`inline-flex items-center gap-1.5 ${className}`}>
+       <span
+-        className={`flex items-center gap-0.5 ${tone === "light" ? "text-[#f5b971]" : "text-signal"}`}
++        className={`flex items-center gap-0.5 ${tone === "light" ? "text-[#e3a973]" : "text-signal"}`}
+         aria-hidden="true"
+       >
+         {[1, 2, 3, 4, 5].map((star) => (
+           <Star key={star} filled={star <= Math.round(value)} className="h-3 w-3" />
+         ))}
+       </span>
+-      <span
+-        className={`text-[11px] tabular-nums ${tone === "light" ? "text-white/85" : "text-dim"}`}
++      <bdi
++        dir="ltr"
++        className={`whitespace-nowrap text-[13px] tabular-nums ${tone === "light" ? "text-white/90" : "text-dim"}`}
+       >
+         {formatDecimal(value, locale)}
+         {count !== undefined ? ` (${formatNumber(count, locale)})` : ""}
+-      </span>
++      </bdi>
+     </span>
+   );
+ }
+@@ -83,18 +84,22 @@
+     timer.current = setTimeout(() => setAdded(false), 2000);
+   }
+ 
++  const discountLabel = product.discountPercent
++    ? locale === "fa"
++      ? `٪${toLocaleDigits(product.discountPercent, locale)} تخفیف`
++      : `${product.discountPercent}% off`
++    : null;
++
+   return (
+     <article
+       data-cursor={soldOut ? "disabled" : "product"}
+-      className="group relative flex flex-col overflow-hidden rounded-card border border-line-soft bg-surface shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-300 [transition-timing-function:var(--ease-out-soft)] hover:-translate-y-1 hover:border-line hover:shadow-[var(--shadow-card-hover)] focus-within:-translate-y-1 focus-within:shadow-[var(--shadow-card-hover)]">
++      className="group relative flex flex-col overflow-hidden rounded-[14px] border border-line-soft bg-surface transition-colors duration-150 hover:border-line"
++    >
+       <div className="relative aspect-square overflow-hidden bg-surface-2">
+         <Link
+           href={path(`/product/${product.slug}`)}
+-          data-cursor={soldOut ? "disabled" : "product"}
+-          data-cursor-label={
+-            soldOut ? undefined : locale === "fa" ? "مشاهده محصول" : "View product"
+-          }
+           className="absolute inset-0 block"
++          aria-label={`${product.name} — ${product.kind}`}
+         >
+           <Image
+             src={product.images[0]}
+@@ -102,18 +107,18 @@
+             fill
+             priority={priority}
+             sizes="(min-width: 1280px) 300px, (min-width: 768px) 33vw, 50vw"
+-            className="object-cover transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] group-active:scale-[1.05]"
++            className="object-cover"
+           />
+         </Link>
+         {product.badge && (
+-          <span className="pointer-events-none absolute top-3 start-3 rounded-pill bg-ink/80 px-2.5 py-1 text-[9px] tracking-[0.08em] text-chalk backdrop-blur">
++          <span className="pointer-events-none absolute top-2.5 start-2.5 rounded-[6px] bg-ink/85 px-2 py-1 text-[13px] leading-none text-chalk">
+             {product.badge}
+           </span>
+         )}
+         {(soldOut || lowStock) && (
+           <span
+-            className={`pointer-events-none absolute top-3 end-3 rounded-pill px-2.5 py-1 text-[9px] tracking-[0.06em] backdrop-blur ${
+-              soldOut ? "bg-ink/80 text-chalk" : "bg-signal/90 text-white"
++            className={`pointer-events-none absolute top-2.5 end-2.5 rounded-[6px] px-2 py-1 text-[13px] leading-none ${
++              soldOut ? "bg-ink/85 text-chalk" : "bg-signal text-white"
+             }`}
+           >
+             {soldOut
+@@ -121,18 +126,17 @@
+               : `${chrome.card.lowStock} · ${toLocaleDigits(product.stock, locale)}`}
+           </span>
+         )}
+-        <div className="absolute bottom-3 start-3 z-10 flex items-center gap-1.5">
++        <div className="absolute bottom-2.5 start-2.5 z-10 flex items-center gap-1.5">
+           <button
+             type="button"
+             onClick={() => toggleWishlist(product.slug)}
+             aria-pressed={saved}
+             aria-label={saved ? chrome.saved.wishlistRemove : chrome.saved.wishlistAdd}
+             title={saved ? chrome.saved.wishlistRemove : chrome.saved.wishlistAdd}
+-            data-cursor-label={saved ? chrome.saved.wishlistRemove : chrome.saved.wishlistAdd}
+-            className={`flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur transition-colors ${
++            className={`flex h-9 w-9 items-center justify-center rounded-[8px] border transition-colors duration-150 ${
+               saved
+-                ? "border-signal/60 bg-ink/85 text-signal"
+-                : "border-line bg-ink/80 text-mist hover:text-chalk"
++                ? "border-signal bg-surface text-signal"
++                : "border-line-soft bg-surface/95 text-mist hover:border-line hover:text-chalk"
+             }`}
+           >
+             <Heart className="h-4 w-4" filled={saved} />
+@@ -143,65 +147,51 @@
+             aria-pressed={comparing}
+             aria-label={comparing ? chrome.saved.compareRemove : chrome.saved.compareAdd}
+             title={comparing ? chrome.saved.compareRemove : chrome.saved.compareAdd}
+-            data-cursor-label={comparing ? chrome.saved.compareRemove : chrome.saved.compareAdd}
+-            className={`flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur transition-colors ${
++            className={`flex h-9 w-9 items-center justify-center rounded-[8px] border transition-colors duration-150 ${
+               comparing
+-                ? "border-signal/60 bg-ink/85 text-signal"
+-                : "border-line bg-ink/80 text-mist hover:text-chalk"
++                ? "border-signal bg-surface text-signal"
++                : "border-line-soft bg-surface/95 text-mist hover:border-line hover:text-chalk"
+             }`}
+           >
+             <Compare className="h-4 w-4" />
+           </button>
+         </div>
+-        <span className="pointer-events-none absolute end-3 bottom-3 flex h-8 w-8 items-center justify-center rounded-pill bg-ink/70 text-chalk opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+-          <ArrowUpRight className="h-4 w-4 rtl-flip" />
+-        </span>
+       </div>
+ 
+-      <div className="flex flex-1 flex-col p-3 sm:p-4">
++      <div className="flex flex-1 flex-col p-4">
+         <div className="flex items-center justify-between gap-2">
+-          <span className="min-w-0 truncate text-[9px] tracking-[0.1em] text-dim uppercase sm:text-[10px] sm:tracking-[0.12em]">
+-            {product.kind}
+-          </span>
+-          {/* Wrapper hides the rating on phones, where two cards share the row. */}
+-          <span className="hidden sm:inline-flex">
++          <span className="min-w-0 truncate text-[13px] text-dim">{product.kind}</span>
++          <span className="hidden shrink-0 sm:inline-flex">
+             <Rating value={product.rating} count={product.reviewCount} />
+           </span>
+         </div>
+ 
+-        <Link
+-          href={path(`/product/${product.slug}`)}
+-          data-cursor="link"
+-          data-cursor-label={soldOut ? undefined : chrome.cursor.product}
+-          className="mt-1.5 sm:mt-2"
+-        >
++        <Link href={path(`/product/${product.slug}`)} className="mt-1.5">
+           <h3
+-            dir="auto"
+-            className="line-clamp-2 font-display text-[15px] font-medium leading-snug text-chalk transition-colors group-hover:text-chalk/80 sm:text-[16px]"
++            dir={locale === "fa" ? "rtl" : "auto"}
++            className="line-clamp-2 font-display text-[16px] font-medium leading-[1.55] text-chalk transition-colors duration-150 group-hover:text-signal"
+           >
+             {product.name}
+           </h3>
+         </Link>
+-        <p className="mt-1 hidden line-clamp-2 text-[12px] leading-relaxed text-mist sm:block">
++        <p className="mt-1 hidden line-clamp-2 text-[13px] leading-[1.75] text-mist sm:block">
+           {product.tagline}
+         </p>
+ 
+-        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-2.5 sm:pt-4">
+-          {product.discountPercent ? (
++        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-3">
++          {discountLabel ? (
+             <span
+               title={product.discountTitle}
+-              className="border border-signal/40 bg-signal-soft px-1.5 py-0.5 text-[9px] text-signal"
++              className="rounded-[6px] bg-signal-soft px-1.5 py-0.5 text-[13px] leading-tight text-signal"
+             >
+-              {locale === "fa"
+-                ? `${toLocaleDigits(product.discountPercent, locale)}٪ تخفیف`
+-                : `${product.discountPercent}% off`}
++              {discountLabel}
+             </span>
+           ) : null}
+-          <span className="font-display text-[15px] text-chalk tabular-nums sm:text-[18px]">
++          <span className="font-display text-[17px] text-chalk tabular-nums">
+             {formatPrice(product.price, locale)}
+           </span>
+           {product.compareAt !== undefined && product.compareAt > product.price && (
+-            <span className="text-[10px] text-dim line-through tabular-nums sm:text-[11px]">
++            <span className="text-[13px] text-dim line-through tabular-nums">
+               {formatPrice(product.compareAt, locale)}
+             </span>
+           )}
+@@ -211,15 +201,13 @@
+           type="button"
+           onClick={add}
+           disabled={soldOut}
+-          data-cursor="cta"
+-          data-cursor-label={soldOut ? undefined : added ? chrome.card.added : chrome.cursor.add}
+-          className={`btn mt-2.5 h-11 w-full rounded-btn px-2 text-[11px] disabled:cursor-not-allowed disabled:opacity-50 sm:mt-3 sm:px-4 sm:text-[12px] ${
++          className={`btn mt-3 h-11 w-full px-3 text-[13px] ${
+             added ? "btn-ghost border-signal text-signal" : "btn-primary"
+           }`}
+         >
+           {added ? (
+             <>
+-              <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
++              <Check className="h-4 w-4" />
+               {chrome.card.added}
+             </>
+           ) : soldOut ? (
+--- docs/unslop-backups/baseline/components/product-gallery.tsx	2026-12-19 01:03:23.388809000 +0330
++++ components/product-gallery.tsx	2026-12-19 01:19:08.292564600 +0330
+@@ -43,43 +43,33 @@
+   }, [lightbox]);
+ 
+   return (
+-    <div className="grid gap-4 lg:grid-cols-[76px_1fr]">
++    <div className="grid gap-3 lg:grid-cols-[72px_1fr]">
+       <div className="order-2 flex gap-2 overflow-x-auto no-scrollbar lg:order-1 lg:flex-col lg:overflow-visible">
+         {images.map((image, index) => (
+           <button
+             key={image + index}
+             type="button"
+             onClick={() => setActive(index)}
+-            data-cursor="cta"
+-            data-cursor-label={chrome.cursor.image}
+             aria-label={`${chrome.pdp.viewImage} ${index + 1}`}
+             aria-pressed={active === index}
+-            className={`group relative aspect-square w-[68px] shrink-0 overflow-hidden border bg-surface transition-colors lg:w-full ${
++            className={`relative aspect-square w-[64px] shrink-0 overflow-hidden rounded-[8px] border bg-surface transition-colors duration-150 lg:w-full ${
+               active === index ? "border-signal" : "border-line-soft hover:border-line"
+             }`}
+           >
+-            <Image
+-              src={image}
+-              alt=""
+-              fill
+-              sizes="76px"
+-              className="object-cover transition-transform duration-700 group-hover:scale-110"
+-            />
++            <Image src={image} alt="" fill sizes="72px" className="object-cover" />
+           </button>
+         ))}
+         {video && (
+           <button
+             type="button"
+             onClick={() => setActive(videoIndex)}
+-            data-cursor="cta"
+-            data-cursor-label={chrome.pdp.playFilm}
+             aria-label={chrome.pdp.playFilm}
+             aria-pressed={showingVideo}
+-            className={`relative flex aspect-square w-[68px] shrink-0 items-center justify-center border bg-surface transition-colors lg:w-full ${
++            className={`relative flex aspect-square w-[64px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border bg-surface transition-colors duration-150 lg:w-full ${
+               showingVideo ? "border-signal" : "border-line-soft hover:border-line"
+             }`}
+           >
+-            <Image src={video.poster} alt="" fill sizes="76px" className="object-cover opacity-50" />
++            <Image src={video.poster} alt="" fill sizes="72px" className="object-cover opacity-50" />
+             <Play className="relative h-4 w-4 text-white" />
+           </button>
+         )}
+@@ -87,7 +77,7 @@
+ 
+       <div className="order-1 lg:order-2">
+         <div
+-          className="group relative aspect-[4/5] overflow-hidden border border-line-soft bg-surface"
++          className="group relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line-soft bg-surface-2"
+           onMouseMove={(event) => {
+             const rect = event.currentTarget.getBoundingClientRect();
+             const x = ((event.clientX - rect.left) / rect.width) * 100;
+@@ -113,8 +103,6 @@
+               type="button"
+               onClick={() => setLightbox(true)}
+               onMouseEnter={() => setZoomed(true)}
+-              data-cursor="product"
+-              data-cursor-label={chrome.pdp.viewImage}
+               className="absolute inset-0 h-full w-full cursor-zoom-in"
+               aria-label={chrome.pdp.openLarge}
+             >
+@@ -124,13 +112,13 @@
+                 fill
+                 priority
+                 sizes="(min-width: 1024px) 48vw, 100vw"
+-                className="object-cover transition-transform duration-500 ease-out"
+-                style={{ transform: zoomed ? "scale(1.7)" : "scale(1)", transformOrigin: origin }}
++                className="object-cover transition-transform duration-200 [transition-timing-function:var(--ease-out-soft)]"
++                style={{ transform: zoomed ? "scale(1.6)" : "scale(1)", transformOrigin: origin }}
+               />
+             </button>
+           )}
+ 
+-          <span className="pointer-events-none absolute end-4 bottom-4 flex items-center gap-1.5 border border-white/15 bg-black/55 px-2.5 py-1.5 text-[10px] text-white/75 backdrop-blur">
++          <span className="pointer-events-none absolute end-3 bottom-3 flex items-center gap-1.5 rounded-[6px] border border-white/15 bg-black/60 px-2.5 py-1.5 text-[13px] text-white/90 backdrop-blur-sm">
+             <Zoom className="h-3.5 w-3.5" />
+             {chrome.pdp.zoom}
+           </span>
+@@ -138,13 +126,13 @@
+       </div>
+ 
+       {lightbox && (
+-        <div className="fixed inset-0 z-[80] flex flex-col bg-black/95 backdrop-blur-md">
++        <div className="fixed inset-0 z-[80] flex flex-col bg-black/95">
+           <div className="flex items-center justify-between px-5 py-4">
+-            <p className="text-[11px] text-white/50">{name}</p>
++            <p className="text-[13px] text-white/70">{name}</p>
+             <button
+               type="button"
+               onClick={() => setLightbox(false)}
+-              className="flex h-9 w-9 items-center justify-center border border-white/20 text-white/70 transition-colors hover:text-white"
++              className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-white/20 text-white/80 transition-colors duration-150 hover:text-white"
+               aria-label={chrome.pdp.closeLarge}
+             >
+               <Close className="h-4 w-4" />
+--- docs/unslop-backups/baseline/components/product-purchase.tsx	2026-12-19 01:03:23.399664600 +0330
++++ components/product-purchase.tsx	2026-12-19 01:23:09.941969400 +0330
+@@ -44,92 +44,92 @@
+     <>
+       <div>
+         <div className="flex flex-wrap items-center justify-between gap-3">
+-          <p className="text-[11px] tracking-[0.14em] text-dim uppercase">{product.kind}</p>
+-          <a href="#reviews" className="transition-opacity hover:opacity-80">
++          <p className="text-[13px] text-dim">{product.kind}</p>
++          <a href="#reviews" className="transition-opacity duration-150 hover:opacity-80">
+             <Rating value={product.rating} count={product.reviewCount} />
+           </a>
+         </div>
+ 
+         <h1
+-          dir="auto"
+-          className="mt-3 font-display text-[clamp(2rem,4.4vw,2.9rem)] leading-[1.05] tracking-[-0.02em] text-start"
++          dir={locale === "fa" ? "rtl" : "auto"}
++          className="mt-2.5 font-display text-[clamp(1.9rem,4vw,2.7rem)] leading-[1.2] text-start"
+         >
+           {product.name}
+         </h1>
+-        <p className="mt-3 text-[15px] leading-relaxed text-mist">{product.tagline}</p>
++        <p className="mt-3 text-[16px] leading-[1.8] text-mist">{product.tagline}</p>
+ 
+-        <div className="mt-6 flex flex-wrap items-baseline gap-3">
+-          <span className="font-display text-[23px] tabular-nums">
++        <div className="mt-5 flex flex-wrap items-baseline gap-3">
++          <span className="font-display text-[25px] tabular-nums">
+             {formatPrice(product.price, locale)}
+           </span>
+           {product.compareAt !== undefined && product.compareAt > product.price && (
+             <>
+-              <span className="text-[13px] text-dim line-through tabular-nums">
++              <span className="text-[14px] text-dim line-through tabular-nums">
+                 {formatPrice(product.compareAt, locale)}
+               </span>
+-              <span className="border border-signal/40 bg-signal-soft px-2 py-0.5 text-[11px] text-signal">
++              <span className="rounded-[6px] bg-signal-soft px-2 py-0.5 text-[13px] text-signal">
+                 {chrome.card.save} {formatPrice(product.compareAt - product.price, locale)}
+               </span>
+             </>
+           )}
+         </div>
+-        <p className="mt-1.5 text-[11px] text-dim">{chrome.pdp.instalments}</p>
++        <p className="mt-1.5 text-[13px] text-dim">{chrome.pdp.instalments}</p>
+ 
+-        <p className="mt-6 max-w-[520px] text-[13px] leading-[1.9] text-mist">{product.blurb}</p>
++        <p className="mt-5 max-w-[520px] text-[15px] leading-[1.9] text-mist">{product.blurb}</p>
+ 
+-        <div className="mt-6">
++        <div className="mt-5">
+           {product.stock === 0 ? (
+-            <span className="inline-flex items-center gap-2 text-[12px] text-mist">
++            <span className="inline-flex items-center gap-2 text-[13px] text-mist">
+               <span className="h-1.5 w-1.5 rounded-full bg-dim" />
+               {chrome.pdp.stockOut}
+             </span>
+           ) : product.stock <= 10 ? (
+-            <span className="inline-flex items-center gap-2 text-[12px] text-signal">
++            <span className="inline-flex items-center gap-2 text-[13px] text-signal">
+               <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+               {toLocaleDigits(product.stock, locale)} {chrome.pdp.stockLow}
+             </span>
+           ) : (
+-            <span className="inline-flex items-center gap-2 text-[12px] text-mist">
+-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-signal" />
++            <span className="inline-flex items-center gap-2 text-[13px] text-mist">
++              <span className="h-1.5 w-1.5 rounded-full bg-mist" />
+               {chrome.pdp.stockIn}
+             </span>
+           )}
+         </div>
+ 
+-        <div className="mt-5 flex flex-wrap gap-2">
++        <div className="mt-4 flex flex-wrap gap-2">
+           <button
+             type="button"
+             onClick={() => toggleWishlist(product.slug)}
+             aria-pressed={saved}
+-            className={`inline-flex items-center gap-2 border px-3 py-2 text-[11.5px] transition-colors ${
++            className={`inline-flex min-h-10 items-center gap-2 rounded-[8px] border px-3 py-2 text-[13px] transition-colors duration-150 ${
+               saved
+-                ? "border-signal/60 bg-signal-soft text-signal"
+-                : "border-line text-mist hover:border-mist/40 hover:text-chalk"
++                ? "border-signal bg-signal-soft text-signal"
++                : "border-line text-mist hover:border-dim hover:text-chalk"
+             }`}
+           >
+-            <Heart className="h-3.5 w-3.5" filled={saved} />
++            <Heart className="h-4 w-4" filled={saved} />
+             {saved ? chrome.saved.wishlistRemove : chrome.saved.wishlistAdd}
+           </button>
+           <button
+             type="button"
+             onClick={() => toggleCompare(product.slug)}
+             aria-pressed={comparing}
+-            className={`inline-flex items-center gap-2 border px-3 py-2 text-[11.5px] transition-colors ${
++            className={`inline-flex min-h-10 items-center gap-2 rounded-[8px] border px-3 py-2 text-[13px] transition-colors duration-150 ${
+               comparing
+-                ? "border-signal/60 bg-signal-soft text-signal"
+-                : "border-line text-mist hover:border-mist/40 hover:text-chalk"
++                ? "border-signal bg-signal-soft text-signal"
++                : "border-line text-mist hover:border-dim hover:text-chalk"
+             }`}
+           >
+-            <Compare className="h-3.5 w-3.5" />
++            <Compare className="h-4 w-4" />
+             {comparing ? chrome.saved.compareRemove : chrome.saved.compareAdd}
+           </button>
+         </div>
+ 
+         {product.variants && product.variantLabel && (
+-          <div className="mt-7">
++          <div className="mt-6">
+             <div className="flex items-center justify-between">
+               <p className="eyebrow">{product.variantLabel}</p>
+-              <p className="text-[11px] text-mist">{variant}</p>
++              <p className="text-[13px] text-mist">{variant}</p>
+             </div>
+             <div className="mt-3 flex flex-wrap gap-2">
+               {product.variants.map((option) => (
+@@ -138,10 +138,10 @@
+                   type="button"
+                   onClick={() => setVariant(option)}
+                   aria-pressed={variant === option}
+-                  className={`border px-3.5 py-2 text-[12px] transition-colors ${
++                  className={`min-h-10 rounded-[8px] border px-3.5 py-2 text-[13px] transition-colors duration-150 ${
+                     variant === option
+                       ? "border-chalk bg-chalk text-ink"
+-                      : "border-line text-mist hover:border-mist/40 hover:text-chalk"
++                      : "border-line text-mist hover:border-dim hover:text-chalk"
+                   }`}
+                 >
+                   {option}
+@@ -151,36 +151,27 @@
+           </div>
+         )}
+ 
+-        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+-          <div className="flex h-12 items-center justify-between border border-line px-1 sm:w-[130px]">
++        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
++          <div className="flex h-12 items-center justify-between rounded-[10px] border border-line px-1 sm:w-[132px]">
+             <button
+               type="button"
+               onClick={() => setQty((value) => Math.max(1, value - 1))}
+-              data-cursor-label={chrome.cursor.less}
+-              className="flex h-10 w-9 items-center justify-center text-mist transition-colors hover:text-chalk"
++              className="flex h-10 w-10 items-center justify-center rounded-[8px] text-mist transition-colors duration-150 hover:bg-surface hover:text-chalk"
+               aria-label="-"
+             >
+               <Minus className="h-4 w-4" />
+             </button>
+-            <span className="text-[13px] tabular-nums">{toLocaleDigits(qty, locale)}</span>
++            <span className="text-[14px] tabular-nums">{toLocaleDigits(qty, locale)}</span>
+             <button
+               type="button"
+               onClick={() => setQty((value) => Math.min(maxQty, value + 1))}
+-              data-cursor-label={chrome.cursor.more}
+-              className="flex h-10 w-9 items-center justify-center text-mist transition-colors hover:text-chalk"
++              className="flex h-10 w-10 items-center justify-center rounded-[8px] text-mist transition-colors duration-150 hover:bg-surface hover:text-chalk"
+               aria-label="+"
+             >
+               <Plus className="h-4 w-4" />
+             </button>
+           </div>
+-          <button
+-            type="button"
+-            onClick={add}
+-            disabled={soldOut}
+-            data-cursor="cta"
+-            data-cursor-label={soldOut ? undefined : chrome.cursor.add}
+-            className="btn btn-primary h-12 flex-1 disabled:cursor-not-allowed disabled:opacity-40"
+-          >
++          <button type="button" onClick={add} disabled={soldOut} className="btn btn-primary h-12 flex-1">
+             {soldOut
+               ? chrome.pdp.stockOut
+               : `${chrome.pdp.addToBag} — ${formatPrice(product.price * qty, locale)}`}
+@@ -189,40 +180,39 @@
+ 
+         <div className="mt-6 grid gap-3 border-y border-line-soft py-5 sm:grid-cols-3">
+           <div className="flex items-start gap-2.5">
+-            <Truck className="mt-0.5 h-4 w-4 shrink-0 text-mist" />
+-            <p className="text-[11px] leading-relaxed text-mist">{chrome.pdp.shipFlat}</p>
++            <Truck className="mt-0.5 h-4 w-4 shrink-0 text-dim" />
++            <p className="text-[13px] leading-[1.75] text-mist">{chrome.pdp.shipFlat}</p>
+           </div>
+           <div className="flex items-start gap-2.5">
+-            <ReturnArrow className="mt-0.5 h-4 w-4 shrink-0 text-mist" />
+-            <p className="text-[11px] leading-relaxed text-mist">{chrome.pdp.returnsShort}</p>
++            <ReturnArrow className="mt-0.5 h-4 w-4 shrink-0 text-dim" />
++            <p className="text-[13px] leading-[1.75] text-mist">{chrome.pdp.returnsShort}</p>
+           </div>
+           <div className="flex items-start gap-2.5">
+-            <Shield className="mt-0.5 h-4 w-4 shrink-0 text-mist" />
+-            <p className="text-[11px] leading-relaxed text-mist">{chrome.pdp.warrantyShort}</p>
++            <Shield className="mt-0.5 h-4 w-4 shrink-0 text-dim" />
++            <p className="text-[13px] leading-[1.75] text-mist">{chrome.pdp.warrantyShort}</p>
+           </div>
+         </div>
+ 
+-        <ul className="mt-6 space-y-2.5">
++        <ul className="mt-5 space-y-2.5">
+           {product.highlights.map((highlight) => (
+-            <li key={highlight} className="flex items-start gap-2.5 text-[12.5px] text-mist">
+-              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-signal" />
++            <li key={highlight} className="flex items-start gap-2.5 text-[14px] leading-[1.8] text-mist">
++              <Check className="mt-1 h-4 w-4 shrink-0 text-signal" />
+               {highlight}
+             </li>
+           ))}
+         </ul>
+ 
+-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-dim">
++        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-dim">
+           <span className="inline-flex items-center gap-1.5">
+-            <Card className="h-3.5 w-3.5" />
++            <Card className="h-4 w-4" />
+             {chrome.trust.secure}
+           </span>
+         </div>
+ 
+-        <p className="mt-4 text-[11px] text-dim">
++        <p className="mt-3 text-[13px] leading-[1.8] text-dim">
+           {chrome.pdp.askBefore}{" "}
+           <Link
+             href={path("/contact")}
+-            data-cursor-label={chrome.cursor.contact}
+             className="text-mist underline decoration-line underline-offset-4 hover:text-chalk"
+           >
+             {chrome.pdp.askLink}
+@@ -234,24 +224,18 @@
+       {/* Sticky mobile purchase bar */}
+       <div
+         data-sticky-buy
+-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/95 backdrop-blur-xl lg:hidden"
++        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/95 backdrop-blur-sm lg:hidden"
+       >
+-        <div className="rgb-line absolute inset-x-0 top-0" />
+         <div className="flex items-center justify-between gap-4 px-4 py-3">
+           <div className="min-w-0">
+-            <p dir="auto" className="truncate text-[12px] text-chalk">{product.name}</p>
+-            <p className="text-[11px] text-mist tabular-nums">
++            <p dir="auto" className="truncate text-[13px] text-chalk">
++              {product.name}
++            </p>
++            <p className="text-[13px] text-mist tabular-nums">
+               {formatPrice(product.price, locale)} · {variant ?? product.kind}
+             </p>
+           </div>
+-          <button
+-            type="button"
+-            onClick={add}
+-            disabled={soldOut}
+-            data-cursor="cta"
+-            data-cursor-label={soldOut ? undefined : chrome.cursor.add}
+-            className="btn btn-primary h-11 shrink-0 px-5 disabled:opacity-40"
+-          >
++          <button type="button" onClick={add} disabled={soldOut} className="btn btn-primary h-11 shrink-0 px-5">
+             {soldOut ? chrome.pdp.stockOut : chrome.pdp.addToBag}
+           </button>
+         </div>
+--- docs/unslop-backups/baseline/components/product-reviews.tsx	2026-12-19 01:03:23.404543400 +0330
++++ components/product-reviews.tsx	2026-12-19 01:19:08.312010200 +0330
+@@ -1,7 +1,6 @@
+ import { Rating } from "@/components/product-card";
+ import { ReviewForm } from "@/components/review-form";
+-import { Sparkle } from "@/components/icons";
+-import { Waveform } from "@/components/motion";
++import { Check } from "@/components/icons";
+ import type { Chrome } from "@/lib/chrome";
+ import type { AccountCopy } from "@/lib/account-copy";
+ import { formatDecimal, formatNumber, toLocaleDigits } from "@/lib/catalog";
+@@ -82,7 +81,7 @@
+           </span>
+           <div>
+             <Rating value={average} />
+-            <p className="mt-1 text-[11px] text-dim">
++            <p className="mt-1 text-[13px] text-dim">
+               {formatNumber(count, locale)} {copy.review}
+             </p>
+           </div>
+@@ -93,7 +92,7 @@
+         <div>
+           {buckets.map((bucket) => (
+             <div key={bucket.stars} className="flex items-center gap-3 py-1.5">
+-              <span className="w-6 text-[11px] text-dim tabular-nums">
++              <span className="w-7 text-[13px] text-dim tabular-nums">
+                 {toLocaleDigits(bucket.stars, locale)}★
+               </span>
+               <span className="h-[3px] flex-1 bg-line">
+@@ -102,21 +101,20 @@
+                   style={{ width: `${(bucket.count / maxBucket) * 100}%` }}
+                 />
+               </span>
+-              <span className="w-8 text-end text-[11px] text-dim tabular-nums">
++              <span className="w-9 text-end text-[13px] text-dim tabular-nums">
+                 {toLocaleDigits(bucket.count, locale)}
+               </span>
+             </div>
+           ))}
+-          <p className="mt-5 border-t border-line-soft pt-4 text-[11px] leading-relaxed text-dim">
++          <p className="mt-5 border-t border-line-soft pt-4 text-[13px] leading-[1.8] text-dim">
+             {copy.note}
+           </p>
+-          <Waveform className="mt-6 h-10 w-full text-mist/60" bars={16} />
+         </div>
+ 
+         <div>
+           <div className="space-y-6">
+             {approved.length === 0 && minePending.length === 0 && (
+-              <p className="border border-line-soft bg-ink-soft p-5 text-[12px] text-mist">{copy.empty}</p>
++              <p className="rounded-[10px] border border-line-soft bg-ink-soft p-5 text-[14px] text-mist">{copy.empty}</p>
+             )}
+ 
+             {approved.map((review) => (
+@@ -124,17 +122,17 @@
+                 <div className="flex flex-wrap items-center justify-between gap-3">
+                   <Rating value={review.rating} />
+                   {review.verified ? (
+-                    <span className="inline-flex items-center gap-1.5 text-[10px] text-dim">
+-                      <Sparkle className="h-3 w-3 text-signal" />
++                    <span className="inline-flex items-center gap-1.5 text-[13px] text-dim">
++                      <Check className="h-3.5 w-3.5 text-signal" />
+                       {copy.verified}
+                     </span>
+                   ) : (
+-                    <span className="text-[10px] text-dim">{shortDate(review.createdAt, locale)}</span>
++                    <span className="text-[13px] text-dim">{shortDate(review.createdAt, locale)}</span>
+                   )}
+                 </div>
+-                <h3 className="mt-3 text-[14px] text-chalk">{review.title}</h3>
+-                <p className="mt-2 text-[13px] leading-[2] text-mist">{review.body}</p>
+-                <p className="mt-3 text-[11px] text-dim">
++                <h3 className="mt-3 text-[15px] text-chalk">{review.title}</h3>
++                <p className="mt-2 text-[14px] leading-[1.95] text-mist">{review.body}</p>
++                <p className="mt-3 text-[13px] text-dim">
+                   {authorName(review.userName)}
+                   {review.verified ? ` · ${copy.verified}` : ""}
+                 </p>
+@@ -142,13 +140,13 @@
+             ))}
+ 
+             {minePending.map((review) => (
+-              <article key={review.id} className="border border-dashed border-line bg-ink-soft/60 p-4">
++              <article key={review.id} className="rounded-[10px] border border-dashed border-line bg-ink-soft p-4">
+                 <div className="flex flex-wrap items-center justify-between gap-2">
+                   <Rating value={review.rating} />
+-                  <span className="border border-line px-2 py-0.5 text-[9px] text-dim">{copy.myPending}</span>
++                  <span className="rounded-[6px] border border-line px-2 py-0.5 text-[13px] text-dim">{copy.myPending}</span>
+                 </div>
+-                <h3 className="mt-3 text-[13px] text-chalk">{review.title}</h3>
+-                <p className="mt-2 text-[12px] leading-[1.9] text-mist">{review.body}</p>
++                <h3 className="mt-3 text-[14px] text-chalk">{review.title}</h3>
++                <p className="mt-2 text-[13px] leading-[1.9] text-mist">{review.body}</p>
+               </article>
+             ))}
+           </div>
+--- docs/unslop-backups/baseline/components/review-form.tsx	2026-12-19 01:03:23.404543400 +0330
++++ components/review-form.tsx	2026-12-19 01:19:08.327037600 +0330
+@@ -31,7 +31,7 @@
+     return (
+       <div className="border border-line bg-ink-soft p-5">
+         <h3 className="font-display text-[14px]">{copy.formTitle}</h3>
+-        <p className="mt-2 text-[12px] leading-[1.9] text-mist">{copy.formLeadGuest}</p>
++        <p className="mt-2 text-[13px] leading-[1.9] text-mist">{copy.formLeadGuest}</p>
+         <Link
+           href={`${path("/login")}?next=${encodeURIComponent(path(`/product/${slug}`))}`}
+           className="btn btn-ghost mt-4"
+@@ -46,7 +46,7 @@
+   if (alreadyReviewed) {
+     return (
+       <div className="border border-line bg-ink-soft p-5">
+-        <p className="flex items-center gap-2 text-[12px] text-mist">
++        <p className="flex items-center gap-2 text-[13px] text-mist">
+           <Check className="h-4 w-4 text-signal" />
+           {copy.alreadyReviewed}
+         </p>
+@@ -57,7 +57,7 @@
+   if (done) {
+     return (
+       <div className="border border-signal/30 bg-signal-soft p-5">
+-        <p className="flex items-start gap-2 text-[12px] leading-relaxed text-signal">
++        <p className="flex items-start gap-2 text-[13px] leading-relaxed text-signal">
+           <Check className="mt-0.5 h-4 w-4 shrink-0" />
+           {copy.pendingNote}
+         </p>
+@@ -98,7 +98,7 @@
+   return (
+     <form onSubmit={submit} className="border border-line bg-ink-soft p-5">
+       <h3 className="font-display text-[14px]">{copy.formTitle}</h3>
+-      <p className="mt-2 text-[12px] leading-[1.9] text-mist">{copy.formLead}</p>
++      <p className="mt-2 text-[13px] leading-[1.9] text-mist">{copy.formLead}</p>
+ 
+       <div className="mt-4">
+         <span className="eyebrow">{copy.rating}</span>
+@@ -149,7 +149,7 @@
+       </label>
+ 
+       {error && (
+-        <p role="alert" className="mt-3 border border-signal/40 bg-signal-soft px-3 py-2 text-[11.5px] leading-relaxed text-signal">
++        <p role="alert" className="mt-3 border border-signal/40 bg-signal-soft px-3 py-2 text-[13px] leading-relaxed text-signal">
+           {error}
+         </p>
+       )}
+--- docs/unslop-backups/baseline/app/[locale]/product/[slug]/page.tsx	2026-12-19 01:03:23.331930400 +0330
++++ app/[locale]/product/[slug]/page.tsx	2026-12-19 01:17:53.625988900 +0330
+@@ -1,8 +1,7 @@
+ import type { Metadata } from "next";
+ import Link from "next/link";
+ import { notFound } from "next/navigation";
+-import { ArrowRight, Card, Shield, Sparkle } from "@/components/icons";
+-import { LatencyRing, SensorSweep, Waveform } from "@/components/motion";
++import { ArrowRight, Card, Shield } from "@/components/icons";
+ import { ProductCard } from "@/components/product-card";
+ import { ProductGallery } from "@/components/product-gallery";
+ import { ProductPurchase } from "@/components/product-purchase";
+@@ -139,7 +138,7 @@
+       />
+ 
+       <nav aria-label="Breadcrumb" className="border-b border-line-soft">
+-        <div className="shell flex flex-wrap items-center gap-2 py-4 text-[11px] text-dim">
++        <div className="shell flex flex-wrap items-center gap-2 py-3 text-[13px] text-dim">
+           <Link href={href(locale, "/")} className="transition-colors hover:text-chalk">
+             {chrome.pdp.home}
+           </Link>
+@@ -155,56 +154,53 @@
+         </div>
+       </nav>
+ 
+-      <section className="shell grid gap-10 py-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:py-14">
++      <section className="shell grid gap-8 py-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:py-12">
+         <ProductGallery images={product.images} name={product.name} />
+-        <div className="lg:sticky lg:top-[104px] lg:self-start">
++        <div className="lg:sticky lg:top-20 lg:self-start">
+           <ProductPurchase product={product} />
+         </div>
+       </section>
+ 
+       {/* Details */}
+       <section className="border-t border-line-soft">
+-        <div className="shell grid gap-10 py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
++        <div className="shell grid gap-10 py-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+           <div>
+             <p className="eyebrow">{chrome.pdp.details}</p>
+-            <h2 className="mt-4 font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-[1.2]">
++            <h2 className="mt-3 font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-[1.3]">
+               {chrome.pdp.whyTitle}
+             </h2>
+-            <div className="mt-6 space-y-4">
++            <div className="mt-5 space-y-4">
+               {product.description.map((paragraph) => (
+-                <p key={paragraph.slice(0, 24)} className="text-[13.5px] leading-[2] text-mist">
++                <p key={paragraph.slice(0, 24)} className="text-[15px] leading-[1.95] text-mist">
+                   {paragraph}
+                 </p>
+               ))}
+             </div>
+ 
+-            <div className="mt-8 flex items-center gap-4 border-t border-line-soft pt-6">
+-              <SensorSweep className="h-16 w-16 shrink-0 text-mist/70" />
+-              <div>
+-                <p className="text-[11px] text-chalk">
+-                  {locale === "fa" ? "دقت اندازه‌گیری‌شده" : "Measured accuracy"}
+-                </p>
+-                <p className="mt-1 text-[11px] leading-relaxed text-dim">
+-                  {locale === "fa"
+-                    ? "ردیابی، تأخیر و پایداری در آزمایشگاه تهران سنجیده شده است."
+-                    : "Tracking, latency and stability measured in our Tehran lab."}
+-                </p>
+-              </div>
++            <div className="mt-7 border-s-2 border-signal ps-4">
++              <p className="text-[13px] text-chalk">
++                {locale === "fa" ? "دقت اندازه‌گیری‌شده" : "Measured accuracy"}
++              </p>
++              <p className="mt-1 text-[13px] leading-[1.8] text-dim">
++                {locale === "fa"
++                  ? "ردیابی، تأخیر و پایداری در آزمایشگاه تهران سنجیده شده است."
++                  : "Tracking, latency and stability measured in our Tehran lab."}
++              </p>
+             </div>
+           </div>
+ 
+           <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+             {product.specs.map((group) => (
+               <div key={group.group}>
+-                <h3 className="text-[11px] tracking-[0.1em] text-dim uppercase">{group.group}</h3>
+-                <dl className="mt-3 divide-y divide-line-soft border-t border-line-soft">
++                <h3 className="text-[14px] font-medium text-chalk">{group.group}</h3>
++                <dl className="mt-2 divide-y divide-line-soft border-t border-line-soft">
+                   {group.rows.map(([label, value]) => (
+                     <div
+                       key={label}
+-                      className="flex items-baseline justify-between gap-4 py-2.5 transition-colors duration-300 hover:bg-surface/40"
++                      className="flex items-baseline justify-between gap-4 py-3"
+                     >
+-                      <dt className="text-[12px] text-dim">{label}</dt>
+-                      <dd className="text-end text-[12px] text-mist">{value}</dd>
++                      <dt className="text-[13px] text-dim">{label}</dt>
++                      <dd className="text-end text-[13px] text-mist tabular-nums">{value}</dd>
+                     </div>
+                   ))}
+                 </dl>
+@@ -216,13 +212,13 @@
+ 
+       {/* In the box + delivery + returns */}
+       <section className="border-t border-line-soft bg-ink-soft">
+-        <div className="shell grid gap-10 py-14 md:grid-cols-3">
++        <div className="shell grid gap-8 py-12 md:grid-cols-3">
+           <div>
+             <p className="eyebrow">{chrome.pdp.inBox}</p>
+-            <ul className="mt-4 space-y-2.5">
++            <ul className="mt-4 space-y-2">
+               {product.inTheBox.map((item) => (
+-                <li key={item} className="flex items-start gap-2.5 text-[12.5px] text-mist">
+-                  <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-dim" />
++                <li key={item} className="flex items-start gap-2.5 text-[14px] leading-[1.8] text-mist">
++                  <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-dim" />
+                   {item}
+                 </li>
+               ))}
+@@ -231,13 +227,13 @@
+ 
+           <div>
+             <p className="eyebrow">{chrome.pdp.shippingTitle}</p>
+-            <p className="mt-4 text-[12.5px] leading-[2] text-mist">{chrome.pdp.shippingBody}</p>
++            <p className="mt-4 text-[14px] leading-[1.95] text-mist">{chrome.pdp.shippingBody}</p>
+           </div>
+ 
+           <div>
+             <p className="eyebrow">{chrome.pdp.returnsTitle}</p>
+-            <p className="mt-4 text-[12.5px] leading-[2] text-mist">{chrome.pdp.returnsBody}</p>
+-            <div className="mt-4 flex flex-wrap gap-3 text-[10px] text-dim">
++            <p className="mt-4 text-[14px] leading-[1.95] text-mist">{chrome.pdp.returnsBody}</p>
++            <div className="mt-4 flex flex-wrap gap-3 text-[13px] text-dim">
+               <span className="inline-flex items-center gap-1.5">
+                 <Shield className="h-3.5 w-3.5 text-signal" />
+                 {chrome.trust.authentic}
+@@ -274,7 +270,7 @@
+               </div>
+               <Link
+                 href={href(locale, "/collections/all")}
+-                className="link-quiet hidden text-[12px] sm:block"
++                className="link-quiet hidden text-[14px] sm:block"
+               >
+                 {chrome.pdp.allProducts}
+               </Link>
+@@ -291,13 +287,10 @@
+       <RecentlyViewed currentSlug={product.slug} />
+ 
+       <section className="border-t border-line-soft">
+-        <div className="shell flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">
+-          <div className="flex items-center gap-4">
+-            <LatencyRing className="h-10 w-10 text-mist" />
+-            <p className="text-[13px] text-mist">
+-              {product.name} — {formatPrice(product.price, locale)}. {chrome.pdp.shipsFrom}.
+-            </p>
+-          </div>
++        <div className="shell flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center">
++          <p className="text-[14px] leading-[1.8] text-mist">
++            {product.name} — {formatPrice(product.price, locale)}. {chrome.pdp.shipsFrom}.
++          </p>
+           <Link href={href(locale, `/collections/${product.category}`)} className="btn btn-ghost">
+             {chrome.pdp.more} {category?.name}
+             <ArrowRight className="h-4 w-4 rtl-flip" />
+--- docs/unslop-backups/baseline/components/recently-viewed.tsx	2026-12-19 01:03:23.404543400 +0330
++++ components/recently-viewed.tsx	2026-12-19 01:19:08.320237200 +0330
+@@ -28,16 +28,16 @@
+             <Link
+               key={item.slug}
+               href={path(`/product/${item.slug}`)}
+-              className="group flex items-center gap-3 border border-line-soft bg-surface p-3 transition-colors hover:border-line"
++              className="group flex items-center gap-3 rounded-[10px] border border-line-soft bg-surface p-3 transition-colors duration-150 hover:border-line"
+             >
+-              <span className="relative h-14 w-14 shrink-0 overflow-hidden bg-surface-2">
++              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[6px] bg-surface-2">
+                 <Image src={item.images[0]} alt={item.name} fill sizes="56px" className="object-cover" />
+               </span>
+               <span className="min-w-0">
+-                <span dir="auto" className="block truncate text-[12px] text-chalk">
++                <span dir="auto" className="block truncate text-[13px] text-chalk">
+                   {item.name}
+                 </span>
+-                <span className="mt-1 block text-[11px] text-mist tabular-nums">
++                <span className="mt-1 block text-[13px] text-mist tabular-nums">
+                   {formatPrice(item.price, locale)}
+                 </span>
+               </span>
